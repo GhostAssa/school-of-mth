@@ -1,0 +1,13 @@
+node_modules/
+.next/
+out/
+.lighthouseci/
+*.tsbuildinfo
+next-env.d.ts
+.env*
+.vercel
+npm-debug.log*
+.DS_Store
+# raw photos stay local; processed outputs in public/ are committed
+assets-input/*
+!assets-input/README.md
