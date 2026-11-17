@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "framer-motion";
+import { m, useScroll, useTransform } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { site, type Win } from "@/content/site";
 import { useReducedMotion } from "@/lib/useReducedMotion";
@@ -51,19 +51,19 @@ export function Wins() {
       </div>
 
       <div ref={outerRef} style={jack ? { height: `calc(100vh + ${distance}px)` } : undefined} className="relative mt-14 md:mt-20 lg:mt-0">
-        <div className={jack ? "sticky top-0 flex h-screen items-center overflow-hidden" : ""}>
-          <motion.ul
+        <div className={jack ? "sticky top-0 flex h-screen items-center overflow-hidden pt-16" : ""}>
+          <m.ul
             ref={trackRef}
             style={jack ? { x } : undefined}
             className={`flex gap-4 md:gap-6 ${jack ? "w-max pr-[max(32px,calc((100vw-1280px)/2+32px))] pl-[max(32px,calc((100vw-1280px)/2+32px))]" : "no-scrollbar snap-x snap-mandatory overflow-x-auto scroll-px-4 px-4 pb-2 md:scroll-px-8 md:px-8"}`}
             aria-label="Selected wins"
           >
             {wins.cards.map((card, i) => (
-              <li key={card.headline} className="w-[86vw] max-w-[860px] shrink-0 snap-start sm:w-[70vw] lg:w-[min(62vw,860px)]">
+              <li key={card.headline} className="w-[86vw] max-w-[860px] shrink-0 snap-start sm:w-[70vw] lg:w-[min(56vw,760px,calc((100vh-480px)*1.6))]">
                 <WinCard card={card} index={i} />
               </li>
             ))}
-          </motion.ul>
+          </m.ul>
         </div>
       </div>
 
@@ -112,7 +112,7 @@ function WinCard({ card, index }: { card: Win; index: number }) {
           ))}
           <PlaceholderBadge show={!!card.placeholder} className="text-grey" />
         </div>
-        <h3 className="font-display text-[26px] leading-[1.05] font-bold tracking-[-0.03em] md:text-[36px]">{card.headline}</h3>
+        <h3 className="font-display text-[26px] leading-[1.05] font-bold tracking-[-0.03em] md:text-[32px]">{card.headline}</h3>
         <figure className="mt-auto border-t border-line pt-6">
           <blockquote className="text-[16px] leading-[1.55] text-blue-soft md:text-[17px]">“{card.quote}”</blockquote>
           <figcaption className="mt-4 flex items-center gap-3">

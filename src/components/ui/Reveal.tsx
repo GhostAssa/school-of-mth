@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, type Variants } from "framer-motion";
+import { m, type Variants } from "framer-motion";
 import type { ReactNode } from "react";
 import { EASE, useReducedMotion } from "@/lib/useReducedMotion";
 
@@ -21,7 +21,7 @@ export function Reveal({
   stagger?: number;
   delay?: number;
 }) {
-  const Tag = motion[as];
+  const Tag = m[as];
   return (
     <Tag
       className={className}
@@ -53,7 +53,7 @@ export function RevealItem({
         hidden: { opacity: 0, y: 24 },
         show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE } },
       };
-  const Tag = motion[as];
+  const Tag = m[as];
   return (
     <Tag id={id} className={className} variants={variants}>
       {children}

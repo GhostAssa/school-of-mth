@@ -37,14 +37,14 @@ export function Button({
         ? "border border-black/20 text-black hover:border-black hover:bg-black/[0.03]"
         : "border border-white/25 text-white hover:border-white hover:bg-white/[0.04]";
   const height = size === "md" ? "h-14 text-[15px] md:text-base" : "h-11 text-sm";
-  const pad = avatar ? "pl-6 pr-2 md:pl-7" : size === "md" ? "px-6 md:px-7" : "px-5";
+  const pad = avatar ? "pl-5 pr-1.5 min-[400px]:pl-6 min-[400px]:pr-2 md:pl-7" : size === "md" ? "px-6 md:px-7" : "px-5";
 
   return (
     <a
       href={href}
       aria-label={ariaLabel}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className={`group/btn inline-flex shrink-0 items-center gap-3 rounded-full font-medium transition-colors duration-300 ${height} ${pad} ${tone} ${className}`}
+      className={`group/btn inline-flex shrink-0 items-center gap-2 min-[400px]:gap-3 rounded-full font-medium transition-colors duration-300 ${height} ${pad} ${tone} ${className}`}
     >
       <span className="whitespace-nowrap">{children}</span>
       <ChevronsIcon

@@ -18,7 +18,7 @@ const tilt = [
 export function PromoShowcase() {
   const { promo } = site;
   return (
-    <section aria-labelledby="promo-title" className="section-y overflow-hidden bg-paper">
+    <section aria-labelledby="promo-title" className="section-y cv-auto overflow-hidden bg-paper">
       <div className="container-x">
         <SectionHeading id="promo-title" eyebrow={promo.eyebrow} title={promo.h2} intro={promo.intro} />
       </div>

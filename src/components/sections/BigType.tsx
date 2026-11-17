@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useInView } from "framer-motion";
+import { m, useInView } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { site } from "@/content/site";
 import { EASE, useReducedMotion } from "@/lib/useReducedMotion";
@@ -33,12 +33,12 @@ export function BigType() {
   }, [inView, reduced, bigType.lines.length]);
 
   return (
-    <section aria-labelledby="bigtype-title" className="section-y overflow-hidden bg-ink text-white">
+    <section aria-labelledby="bigtype-title" className="section-y cv-auto overflow-hidden bg-ink text-white">
       <div className="container-x">
         <h2 ref={ref} id="bigtype-title" className={`display-break text-center ${glitch ? "is-glitching" : ""}`}>
           {bigType.lines.map((line, i) => (
             <span key={line} className="block overflow-hidden pb-[0.04em]">
-              <motion.span
+              <m.span
                 className="relative block"
                 initial={reduced ? { opacity: 0 } : { y: "105%" }}
                 animate={inView ? (reduced ? { opacity: 1 } : { y: "0%" }) : undefined}
@@ -51,7 +51,7 @@ export function BigType() {
                 <span aria-hidden className="glitch-layer glitch-b text-blue-soft">
                   {line}
                 </span>
-              </motion.span>
+              </m.span>
             </span>
           ))}
         </h2>

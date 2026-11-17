@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { site } from "@/content/site";
 import { EASE, useReducedMotion } from "@/lib/useReducedMotion";
@@ -37,17 +37,11 @@ export function FloatingNav() {
   return (
     <>
       <header className="pointer-events-none fixed inset-x-0 top-4 z-50 px-3 md:px-4">
-        <motion.div
-          layout={!reduced}
-          transition={{ duration: 0.5, ease: EASE }}
-          className="pointer-events-auto mx-auto max-w-[1100px] overflow-hidden rounded-[28px] bg-paper md:rounded-[32px] shadow-[0_12px_40px_rgba(5,7,13,0.18)]"
-        >
-          <motion.div
-            layout="position"
-            className="relative z-10 flex h-14 items-center justify-between rounded-full bg-ink pr-2 pl-4 md:h-16 md:pl-6"
-          >
-            <a href="#top" aria-label="School of MTH — back to top" className="rounded-full">
+        <div className="pointer-events-auto mx-auto max-w-[1100px]">
+          <div className="relative z-10 flex h-14 items-center justify-between rounded-full bg-ink pr-2 pl-4 shadow-[0_12px_40px_rgba(5,7,13,0.18)] ring-1 ring-white/10 md:h-16 md:pl-6">
+            <a href="#top" className="rounded-full">
               <Logo tone="dark" size="sm" />
+              <span className="sr-only-text">, back to top</span>
             </a>
             <div className="flex items-center gap-2">
               <button
@@ -68,21 +62,22 @@ export function FloatingNav() {
                 <ChevronsIcon size={14} className="transition-transform duration-300 group-hover/cta:translate-x-1" />
               </a>
             </div>
-          </motion.div>
+          </div>
           <AnimatePresence initial={false}>
             {stripVisible && (
-              <motion.div
+              <m.div
                 key="strip"
                 initial={{ height: 0, opacity: 0 }}
                 animate={{ height: "auto", opacity: 1 }}
                 exit={{ height: 0, opacity: 0 }}
                 transition={{ duration: reduced ? 0 : 0.45, ease: EASE }}
+                className="relative -mt-7 overflow-hidden rounded-b-[28px] bg-paper pt-7 shadow-[0_12px_40px_rgba(5,7,13,0.14)] md:-mt-8 md:rounded-b-[32px] md:pt-8"
               >
                 <StatusStrip />
-              </motion.div>
+              </m.div>
             )}
           </AnimatePresence>
-        </motion.div>
+        </div>
       </header>
       <MobileMenu open={menuOpen} onClose={closeMenu} />
     </>

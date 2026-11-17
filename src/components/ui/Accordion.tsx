@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { useId, useState } from "react";
 import type { FaqItem } from "@/content/site";
 import { EASE, useReducedMotion } from "@/lib/useReducedMotion";
@@ -42,7 +42,7 @@ export function Accordion({ items }: { items: FaqItem[] }) {
             </h3>
             <AnimatePresence initial={false}>
               {isOpen && (
-                <motion.div
+                <m.div
                   id={panelId}
                   role="region"
                   aria-labelledby={btnId}
@@ -53,7 +53,7 @@ export function Accordion({ items }: { items: FaqItem[] }) {
                   className="overflow-hidden"
                 >
                   <p className="max-w-[560px] px-5 pb-6 text-grey-dark md:px-6">{item.answer}</p>
-                </motion.div>
+                </m.div>
               )}
             </AnimatePresence>
           </li>

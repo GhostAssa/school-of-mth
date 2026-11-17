@@ -7,7 +7,7 @@ import { Reveal, RevealItem } from "../ui/Reveal";
 export function ClosingCta() {
   const { closing } = site;
   return (
-    <section aria-labelledby="closing-title" className="grid-paper section-y bg-ink text-white">
+    <section aria-labelledby="closing-title" className="grid-paper section-y cv-auto bg-ink text-white">
       <Reveal className="container-x flex flex-col items-start">
         <RevealItem as="h2" id="closing-title" className="display-break max-w-[12ch] text-[clamp(52px,9vw,140px)]">
           <span className="text-grey">{closing.h2.muted}</span> <span>{closing.h2.main}</span>

@@ -14,7 +14,7 @@ export function Pricing() {
   const eb = pricing.earlyBird;
 
   return (
-    <section id="pricing" aria-labelledby="pricing-title" className="section-y bg-paper">
+    <section id="pricing" aria-labelledby="pricing-title" className="section-y cv-auto overflow-x-clip bg-paper">
       <div className="container-x">
         <SectionHeading id="pricing-title" eyebrow={pricing.eyebrow} title={pricing.h2} />
 
@@ -72,6 +72,8 @@ export function Pricing() {
                 <Button href={site.contact.whatsapp} className="w-full justify-between">
                   {pricing.normal.cta}
                 </Button>
+                {/* keeps the CTA row level with the Early Bird card's countdown line */}
+                <p aria-hidden className="mt-4 hidden h-[18px] md:block" />
               </div>
             </article>
           </RevealItem>

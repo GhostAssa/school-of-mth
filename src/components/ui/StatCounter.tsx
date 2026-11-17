@@ -34,7 +34,8 @@ export function StatCounter({ stat }: { stat: Stat }) {
 
   return (
     <div ref={ref} className="flex flex-col gap-3 px-4 py-8 md:px-8 lg:py-2">
-      <p className="stat text-white tabular-nums" aria-label={`${stat.display} ${stat.label}`}>
+      <p className="stat text-white tabular-nums">
+        <span className="sr-only-text">{stat.display}</span>
         <span aria-hidden>{text}</span>
       </p>
       <p className="label text-grey">

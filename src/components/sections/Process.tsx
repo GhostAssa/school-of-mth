@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { site } from "@/content/site";
 import { EASE, useReducedMotion } from "@/lib/useReducedMotion";
 import { Reveal, RevealItem } from "../ui/Reveal";
@@ -11,14 +11,14 @@ export function Process() {
   const { process: p } = site;
   const reduced = useReducedMotion();
   return (
-    <section id="process" aria-labelledby="process-title" className="section-y bg-paper">
+    <section id="process" aria-labelledby="process-title" className="section-y cv-auto bg-paper">
       <div className="container-x">
         <SectionHeading id="process-title" eyebrow={p.eyebrow} title={p.h2} />
         <Reveal as="ol" className="mt-14 grid gap-10 md:mt-20 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
           {p.steps.map((step, i) => (
             <RevealItem as="li" key={step.num} className="relative pt-8">
               <span aria-hidden className="absolute inset-x-0 top-0 h-px bg-black/[0.12]" />
-              <motion.span
+              <m.span
                 aria-hidden
                 className="absolute inset-x-0 top-0 h-px origin-left bg-blue"
                 initial={{ scaleX: reduced ? 1 : 0, opacity: reduced ? 0 : 1 }}

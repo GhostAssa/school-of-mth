@@ -11,7 +11,7 @@ const icons = { squared: SquaredIcon, integral: IntegralIcon, papers: PapersTick
 export function Courses() {
   const { coursesSection } = site;
   return (
-    <section id="courses" aria-labelledby="courses-title" className="section-y bg-paper">
+    <section id="courses" aria-labelledby="courses-title" className="section-y cv-auto bg-paper">
       <div className="container-x">
         <SectionHeading id="courses-title" eyebrow={coursesSection.eyebrow} title={coursesSection.h2} />
         <Reveal as="ul" className="mt-14 grid gap-4 md:mt-20 md:grid-cols-2 lg:grid-cols-4 md:gap-5">

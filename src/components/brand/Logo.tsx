@@ -20,7 +20,7 @@ export function Logo({ tone = "dark", className = "", size = "md" }: Props) {
       <span className="flex flex-col leading-none">
         <span className={`font-sans font-medium ${s.top} ${tone === "dark" ? "text-grey" : "text-grey-dark"}`}>
           School of
-        </span>
+        </span>{" "}
         <span
           className={`font-display font-bold tracking-[-0.035em] ${s.bottom} ${tone === "dark" ? "text-white" : "text-black"}`}
         >

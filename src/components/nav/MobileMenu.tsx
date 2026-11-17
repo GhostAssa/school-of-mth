@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { useEffect, useRef } from "react";
 import { site } from "@/content/site";
 import { EASE, useReducedMotion } from "@/lib/useReducedMotion";
@@ -28,7 +28,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
   return (
     <AnimatePresence>
       {open && (
-        <motion.div
+        <m.div
           id="site-menu"
           role="dialog"
           aria-modal="true"
@@ -54,7 +54,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
           <nav aria-label="Primary" className="container-x flex flex-1 flex-col justify-center">
             <ul className="flex flex-col gap-2">
               {site.nav.links.map((link, i) => (
-                <motion.li
+                <m.li
                   key={link.href}
                   initial={reduced ? { opacity: 0 } : { opacity: 0, y: 40 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -68,7 +68,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
                     <span className="step-num text-blue">0{i + 1}.</span>
                     {link.label}
                   </a>
-                </motion.li>
+                </m.li>
               ))}
             </ul>
           </nav>
@@ -80,7 +80,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
               {site.nav.cta}
             </Button>
           </div>
-        </motion.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

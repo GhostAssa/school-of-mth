@@ -9,23 +9,23 @@ export function StatusStrip() {
   const countdown = now === null ? null : getCountdown(now);
 
   return (
-    <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 px-5 pt-3 pb-2.5 text-black md:px-7">
+    <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-4 min-[400px]:gap-3 min-[400px]:px-5 pt-3 pb-2.5 text-black md:px-7">
       <div className="flex flex-col leading-tight">
         <span className="font-mono text-[10px] tracking-[0.08em] text-grey-dark uppercase">{site.nav.strip.left}</span>
-        <span className="font-mono text-[12px] font-medium tabular-nums" suppressHydrationWarning>
+        <span className="font-mono text-[11px] font-medium whitespace-nowrap tabular-nums min-[400px]:text-[12px]" suppressHydrationWarning>
           {now === null ? "--:--:--" : formatClock(now)}
           <span className="ml-1 text-grey-dark">WAT</span>
         </span>
       </div>
       <div className="flex items-center gap-2">
         <span className="pulse-dot" aria-hidden />
-        <span className="font-mono text-[11px] font-medium tracking-[0.06em] uppercase">{site.nav.strip.centre}</span>
+        <span className="font-mono text-[10px] font-medium tracking-[0.06em] whitespace-nowrap uppercase min-[400px]:text-[11px]">{site.nav.strip.centre}</span>
       </div>
       <div className="flex flex-col items-end leading-tight">
         <span className="font-mono text-[10px] tracking-[0.08em] text-grey-dark uppercase">
           {countdown?.label ?? site.nav.strip.right}
         </span>
-        <span className="font-mono text-[12px] font-medium tabular-nums">{countdown?.text ?? "--d --h --m"}</span>
+        <span className="font-mono text-[11px] font-medium whitespace-nowrap tabular-nums min-[400px]:text-[12px]">{countdown?.text ?? "--d --h --m"}</span>
       </div>
     </div>
   );
