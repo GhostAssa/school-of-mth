@@ -1,0 +1,24 @@
+{
+  "portrait": {
+    "placeholder": true,
+    "note": "assets-input/portrait.jpg missing — generated placeholder bust"
+  },
+  "avatar": {
+    "placeholder": true,
+    "note": "assets-input/avatar.jpg missing — RP monogram"
+  },
+  "wins": [
+    {
+      "placeholder": true,
+      "note": "assets-input/win-1.jpg missing — generated card"
+    },
+    {
+      "placeholder": true,
+      "note": "assets-input/win-2.jpg missing — generated card"
+    },
+    {
+      "placeholder": true,
+      "note": "assets-input/win-3.jpg missing — generated card"
+    }
+  ]
+}
