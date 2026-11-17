@@ -9,6 +9,7 @@ import {
   createGlyphAtlas,
   dissolveAt,
   figureOffset,
+  isDesktopCanvas,
   type Particle,
 } from "./particles";
 
@@ -180,8 +181,7 @@ function Points({ particles, figureAspect, getScroll }: Omit<Props, "active" | "
   );
 
   // Fit the figure to the canvas height; keep the camera in world units.
-  const desktop = size.width >= 640 && size.width > size.height * 0.7;
-  const offset = figureOffset(size.width / size.height, desktop, figureAspect);
+  const offset = figureOffset(size.width / size.height, isDesktopCanvas(), figureAspect);
   useEffect(() => {
     const cam = camera as THREE.OrthographicCamera;
     cam.zoom = size.height / (HALF_H * 2);
@@ -201,8 +201,8 @@ function Points({ particles, figureAspect, getScroll }: Omit<Props, "active" | "
       m.ny = Math.max(-1, Math.min(1, ny));
       m.on = Math.abs(nx) <= 1.1 && Math.abs(ny) <= 1.1 ? 1 : 0;
       // to world, then into the group's local space
-      m.x = nx * HALF_H * (r.width / r.height) - offset.x;
-      m.y = ny * HALF_H - offset.y;
+      m.x = (nx * HALF_H * (r.width / r.height) - offset.x) / offset.s;
+      m.y = (ny * HALF_H - offset.y) / offset.s;
     };
     const onLeave = () => (mouseTarget.current.on = 0);
     window.addEventListener("pointermove", onMove, { passive: true });
@@ -211,7 +211,7 @@ function Points({ particles, figureAspect, getScroll }: Omit<Props, "active" | "
       window.removeEventListener("pointermove", onMove);
       document.removeEventListener("pointerleave", onLeave);
     };
-  }, [gl, offset.x, offset.y]);
+  }, [gl, offset.x, offset.y, offset.s]);
 
   useFrame((state) => {
     const u = material.uniforms;
@@ -234,7 +234,7 @@ function Points({ particles, figureAspect, getScroll }: Omit<Props, "active" | "
   });
 
   return (
-    <group ref={group} position={[offset.x, offset.y, 0]}>
+    <group ref={group} position={[offset.x, offset.y, 0]} scale={offset.s}>
       <points geometry={geometry} material={material} frustumCulled={false} />
     </group>
   );

@@ -1,6 +1,7 @@
 import { Hero } from "@/components/hero/Hero";
 import { FloatingNav } from "@/components/nav/FloatingNav";
 import { LenisProvider } from "@/components/providers/LenisProvider";
+import { MotionProvider } from "@/components/providers/MotionProvider";
 import { BigType } from "@/components/sections/BigType";
 import { ClosingCta, Footer } from "@/components/sections/ClosingCta";
 import { Courses } from "@/components/sections/Courses";
@@ -32,7 +33,7 @@ const jsonLd = {
 export default function Home() {
   reportPlaceholdersAtBuild();
   return (
-    <>
+    <MotionProvider>
       <LenisProvider />
       <a
         href="#main"
@@ -58,6 +59,6 @@ export default function Home() {
       <FloatingActions />
       <div aria-hidden className="noise-overlay" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-    </>
+    </MotionProvider>
   );
 }

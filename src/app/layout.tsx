@@ -10,13 +10,15 @@ const spaceGrotesk = Space_Grotesk({
   display: "swap",
 });
 const inter = Inter({
-  subsets: ["latin", "latin-ext"],
+  subsets: ["latin"],
+  // ₦ falls back to the system font in body copy; display prices use Space Grotesk (latin-ext has ₦).
+  // "optional": body copy is the LCP element, so it never re-paints late on a font swap.
   weight: ["400", "500", "600"],
   variable: "--font-inter",
-  display: "swap",
+  display: "optional",
 });
 const jetbrains = JetBrains_Mono({
-  subsets: ["latin", "latin-ext"],
+  subsets: ["latin"],
   weight: ["500"],
   variable: "--font-jetbrains",
   display: "swap",

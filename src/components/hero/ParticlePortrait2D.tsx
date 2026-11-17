@@ -9,6 +9,7 @@ import {
   dissolveKey,
   figureOffset,
   hash,
+  isDesktopCanvas,
   smoothstep,
   threshold,
   type Particle,
@@ -65,9 +66,9 @@ export default function ParticlePortrait2D({ particles, figureAspect, active, ge
       const r = canvas.getBoundingClientRect();
       const nx = ((e.clientX - r.left) / r.width) * 2 - 1;
       const ny = -(((e.clientY - r.top) / r.height) * 2 - 1);
-      const off = figureOffset(w / h, w >= 640 && w > h * 0.7, figureAspect);
-      mouse.tx = nx * HALF_H * (w / h) - off.x;
-      mouse.ty = ny * HALF_H - off.y;
+      const off = figureOffset(w / h, isDesktopCanvas(), figureAspect);
+      mouse.tx = (nx * HALF_H * (w / h) - off.x) / off.s;
+      mouse.ty = (ny * HALF_H - off.y) / off.s;
       mouse.ton = Math.abs(nx) <= 1.1 && Math.abs(ny) <= 1.1 ? 1 : 0;
     };
     window.addEventListener("pointermove", onMove, { passive: true });
@@ -83,7 +84,7 @@ export default function ParticlePortrait2D({ particles, figureAspect, active, ge
       mouse.on += (mouse.ton - mouse.on) * 0.08;
 
       const zoom = h / (HALF_H * 2); // css px per world unit
-      const off = figureOffset(w / h, w >= 640 && w > h * 0.7, figureAspect);
+      const off = figureOffset(w / h, isDesktopCanvas(), figureAspect);
       const scale = Math.max(0.8, Math.min(1.8, h / 560));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
@@ -116,8 +117,8 @@ export default function ParticlePortrait2D({ particles, figureAspect, active, ge
         }
         const alpha = 1 - smoothstep(0.75, 1, amount);
         if (alpha < 0.02) continue;
-        const sx = w / 2 + (x + off.x) * zoom;
-        const sy = h / 2 - (y + off.y) * zoom;
+        const sx = w / 2 + (x * off.s + off.x) * zoom;
+        const sy = h / 2 - (y * off.s + off.y) * zoom;
         const mix = smoothstep(0, 0.55, amount);
         ctx.globalAlpha = alpha;
         ctx.fillStyle = `rgb(${INK[0] + (BLUE[0] - INK[0]) * mix},${INK[1] + (BLUE[1] - INK[1]) * mix},${INK[2] + (BLUE[2] - INK[2]) * mix})`;

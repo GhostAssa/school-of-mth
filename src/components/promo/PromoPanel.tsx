@@ -72,7 +72,7 @@ const visuals: Record<1 | 2 | 3 | 4, ReactNode> = {
       <img
         src="/portrait/static.png"
         alt=""
-        className="absolute bottom-[-40px] left-1/2 h-[105%] w-auto max-w-none -translate-x-1/2"
+        className="absolute bottom-12 left-1/2 h-[92%] w-auto max-w-none -translate-x-1/2"
       />
       {floating.map((f) => (
         <span

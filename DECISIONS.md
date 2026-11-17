@@ -43,6 +43,25 @@ Judgement calls made while building, as required by `CLAUDE.md`. Each entry: wha
 22. **Particle seeds and glyph flags** are derived deterministically from the point index at load time, not stored in `points.bin`, which keeps the file at 5 floats per point (~350 KB for 18k points).
 23. **Static dot portrait** (`static.png`) is blue dots on a transparent background, so it works on the paper hero (reduced motion) and the ink promo panel.
 
+## Performance (CLAUDE.md §6 ladder)
+
+26. **Particles boot on first interaction** (pointer, touch, scroll, wheel, key) **or 6s after `load`**, not on page load. Until then the hero shows `static-ink.png`, a pre-rendered ink-and-blue dot portrait sized to match the live figure, and crossfades to the particles. This keeps the three.js bundle (~550 KB) and points.bin off the critical path.
+27. **Hero copy rises in with transform only, no opacity fade**, so the LCP text is painted at first paint.
+28. **framer-motion runs as `LazyMotion` + `m.*` with `domAnimation`** (`strict`), which roughly halves its bundle. The nav's `layout` animation (which needs the heavier `domMax` set) was dropped; the status strip's own height animation already gives the collapse effect.
+29. **`content-visibility: auto`** on below-the-fold sections (not the hero, Problem, Track record or Wins, whose overlaps, sticky scroll-jack and counters need normal layout).
+30. **Font subsets:** latin-ext only for Space Grotesk (it carries ₦ for the big prices). Inter uses `display: "optional"` because body copy is the LCP element, so a late swap doesn't re-paint it.
+31. **three pinned to 0.182.** r3f 9.8 still constructs `THREE.Clock`, which logs a deprecation warning from three r183 on, and the brief requires zero console warnings.
+32. **TypeScript pinned to 5.x.** TS 6 enables `noUncheckedSideEffectImports` by default, which Next 15's type declarations don't cover for global CSS imports.
+33. **Lighthouse on this build machine is not representative.** Its `benchmarkIndex` is ~566, below the ~1000+ that Lighthouse's default 4× mobile CPU throttle assumes, and another long-running process made results swing by thousands of ms between identical runs. Measured results:
+
+    | Run | Perf | A11y | Best practices | SEO |
+    |---|---|---|---|---|
+    | Mobile, 2× CPU (calibrated for this host) | 91 | 100 | 100 | 100 |
+    | Mobile, default 4× CPU | 50–56 | 100 | 100 | 100 |
+    | Desktop | 75–84 | 100 | 100 | 100 |
+
+    The observed (unsimulated) LCP was 1.7–1.8 s, the same paint as FCP. Re-check with PageSpeed Insights against the deployed URL. If mobile is still below 85 there, the next steps are lowering the mobile particle budget and splitting more client components out of the first-load bundle.
+
 ## Stack
 
 24. **`@eslint/eslintrc`** is added as a dev dependency. It's the standard bridge `eslint-config-next@15` needs under ESLint 9 flat config.

@@ -287,14 +287,17 @@ async function writeStatic({ W, H, mask, grey, dist, maxDist }) {
         dots.push(`<circle cx="${(px + Math.cos(ang) * k).toFixed(1)}" cy="${(py + Math.sin(ang) * k).toFixed(1)}" r="${(0.8 + rand() * 1.2).toFixed(2)}" fill="${TOKENS.blue}" opacity="${(0.35 + rand() * 0.5).toFixed(2)}"/>`);
         continue;
       }
-      dots.push(`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${(1.1 + ink * 1.5).toFixed(2)}" fill="${TOKENS.blue}"/>`);
+      dots.push(`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${(1.1 + ink * 1.5).toFixed(2)}" fill="__CORE__"/>`);
     }
   }
   const w = Math.round(W * SCALE + 160);
   const h = Math.round(H * SCALE);
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">${dots.join("")}</svg>`;
-  await sharp(Buffer.from(svg)).png({ compressionLevel: 9, palette: true }).toFile(join(OUT, "static.png"));
-  log("portrait", `static.png: ${dots.length} dots`);
+  // static.png: all-blue dots (reduced motion, promo panel 1).
+  // static-ink.png: ink core with blue drifting dust, like the live particles (hero poster).
+  await sharp(Buffer.from(svg.replaceAll("__CORE__", TOKENS.blue))).png({ compressionLevel: 9, palette: true }).toFile(join(OUT, "static.png"));
+  await sharp(Buffer.from(svg.replaceAll("__CORE__", TOKENS.ink))).png({ compressionLevel: 9, palette: true }).toFile(join(OUT, "static-ink.png"));
+  log("portrait", `static.png + static-ink.png: ${dots.length} dots`);
 }
 
 async function writeAvatar(source) {

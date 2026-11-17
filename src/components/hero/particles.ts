@@ -131,10 +131,15 @@ export function createGlyphAtlas(cell = 64) {
   return canvas;
 }
 
-/** Where the figure sits inside the canvas, in world units. */
+/** Where the figure sits inside the canvas, and its scale, in world units. */
 export function figureOffset(canvasAspect: number, desktop: boolean, figureAspect: number) {
   const halfW = HALF_H * canvasAspect;
-  if (!desktop) return { x: 0, y: -0.06 };
-  // Hug the right side so the head clears the headline; shoulders bleed off the bottom.
-  return { x: Math.max(0, halfW - figureAspect - 0.08), y: -(HALF_H - 1) - 0.02 };
+  if (!desktop) return { x: 0, y: -0.06, s: 1 };
+  // Hug the right side so the head clears the headline; shoulders sit on the canvas bottom
+  // (which is 120px into the next section).
+  const s = 0.86;
+  return { x: Math.max(0, halfW - figureAspect * s - 0.02), y: -HALF_H + s, s };
 }
+
+/** Desktop layout = the canvas is the wide right-hand column, not the stacked mobile block. */
+export const isDesktopCanvas = () => window.innerWidth >= 1024;

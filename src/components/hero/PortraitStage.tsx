@@ -46,9 +46,16 @@ export function PortraitStage({ heroRef }: { heroRef: RefObject<HTMLElement | nu
       setMode("static");
       return;
     }
-    const kind = hasWebGL() ? "webgl" : "2d";
     let cancelled = false;
-    const start = () =>
+    let started = false;
+    // The static dot portrait shows straight away. Particles (and the three.js bundle)
+    // boot on the first interaction, or a few seconds after load, so they never
+    // compete with first paint and hydration.
+    const start = () => {
+      if (started || cancelled) return;
+      started = true;
+      cleanup();
+      const kind = hasWebGL() ? "webgl" : "2d";
       loadPoints()
         .then((c) => {
           if (cancelled) return;
@@ -56,13 +63,21 @@ export function PortraitStage({ heroRef }: { heroRef: RefObject<HTMLElement | nu
           setMode(kind);
         })
         .catch(() => !cancelled && setMode("static"));
-    const idle = window.requestIdleCallback
-      ? window.requestIdleCallback(start, { timeout: 1200 })
-      : window.setTimeout(start, 300);
+    };
+    const events = ["pointermove", "pointerdown", "touchstart", "wheel", "keydown", "scroll"] as const;
+    events.forEach((e) => window.addEventListener(e, start, { passive: true, once: true }));
+    let timer = 0;
+    const arm = () => (timer = window.setTimeout(start, 6000));
+    if (document.readyState === "complete") arm();
+    else window.addEventListener("load", arm, { once: true });
+    function cleanup() {
+      events.forEach((e) => window.removeEventListener(e, start));
+      window.removeEventListener("load", arm);
+      window.clearTimeout(timer);
+    }
     return () => {
       cancelled = true;
-      if (window.cancelIdleCallback) window.cancelIdleCallback(idle);
-      else window.clearTimeout(idle);
+      cleanup();
     };
   }, [reduced]);
 
@@ -97,10 +112,21 @@ export function PortraitStage({ heroRef }: { heroRef: RefObject<HTMLElement | nu
   }, [mode]);
 
   const active = onScreen && tabVisible;
+  const live = mode === "webgl" || mode === "2d";
 
   return (
     <div ref={boxRef} className="absolute inset-0">
       <p className="sr-only-text">{site.hero.portraitAlt}</p>
+      {/* Poster: the ink dot portrait, sized like the live figure, until particles take over. */}
+      {reduced === false && (
+        <img
+          src="/portrait/static-ink.png"
+          alt=""
+          aria-hidden
+          decoding="async"
+          className={`absolute inset-x-0 bottom-[2%] h-[89%] w-full object-contain object-bottom transition-opacity duration-[1200ms] ease-[var(--ease)] lg:bottom-0 lg:h-[86%] lg:object-[right_bottom] ${live && shown ? "opacity-0" : "opacity-90"}`}
+        />
+      )}
       <div
         aria-hidden
         className={`absolute inset-0 transition-opacity duration-[1200ms] ease-[var(--ease)] ${shown ? "opacity-100" : "opacity-0"}`}
@@ -127,7 +153,7 @@ export function PortraitStage({ heroRef }: { heroRef: RefObject<HTMLElement | nu
           <img
             src="/portrait/static.png"
             alt=""
-            className="absolute right-0 bottom-0 h-full w-auto max-w-none object-contain object-bottom max-md:left-1/2 max-md:-translate-x-1/2"
+            className="absolute inset-0 h-full w-full object-contain object-bottom lg:object-[right_bottom]"
           />
         )}
       </div>
