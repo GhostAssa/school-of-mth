@@ -69,11 +69,6 @@ const topics = ["Quadratics", "Trig identities", "Logarithms", "Limits", "Differ
 const visuals: Record<1 | 2 | 3 | 4, ReactNode> = {
   1: (
     <div className="relative h-full w-full">
-      <img
-        src="/portrait/static.png"
-        alt=""
-        className="absolute bottom-12 left-1/2 h-[92%] w-auto max-w-none -translate-x-1/2"
-      />
       {floating.map((f) => (
         <span
           key={f.g}

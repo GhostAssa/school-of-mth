@@ -9,9 +9,9 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   async headers() {
     return [
-      { source: "/portrait/:path*", headers: longCache },
+      { source: "/photos/:path*", headers: longCache },
       { source: "/promo/:path*", headers: longCache },
-      { source: "/results/:path*", headers: longCache },
+      { source: "/brand/:path*", headers: longCache },
     ];
   },
 };

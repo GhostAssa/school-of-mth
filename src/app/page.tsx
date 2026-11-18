@@ -1,8 +1,6 @@
-import { Hero } from "@/components/hero/Hero";
 import { FloatingNav } from "@/components/nav/FloatingNav";
 import { LenisProvider } from "@/components/providers/LenisProvider";
 import { MotionProvider } from "@/components/providers/MotionProvider";
-import { BigType } from "@/components/sections/BigType";
 import { ClosingCta, Footer } from "@/components/sections/ClosingCta";
 import { Courses } from "@/components/sections/Courses";
 import { Faq } from "@/components/sections/Faq";
@@ -11,8 +9,6 @@ import { Problem } from "@/components/sections/Problem";
 import { Process } from "@/components/sections/Process";
 import { PromoShowcase } from "@/components/sections/PromoShowcase";
 import { TrackRecord } from "@/components/sections/TrackRecord";
-import { Wins } from "@/components/sections/Wins";
-import { FloatingActions } from "@/components/ui/FloatingActions";
 import { site } from "@/content/site";
 import { reportPlaceholdersAtBuild } from "@/lib/placeholders";
 
@@ -43,12 +39,9 @@ export default function Home() {
       </a>
       <FloatingNav />
       <main id="main">
-        <Hero />
         <Problem />
         <Courses />
         <TrackRecord />
-        <Wins />
-        <BigType />
         <Process />
         <Pricing />
         <PromoShowcase />
@@ -56,8 +49,6 @@ export default function Home() {
         <ClosingCta />
       </main>
       <Footer />
-      <FloatingActions />
-      <div aria-hidden className="noise-overlay" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </MotionProvider>
   );
