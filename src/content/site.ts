@@ -42,6 +42,8 @@ const PHONE = "0811 580 6175";
 const assets = generated as {
   tutor: Placeholder & { note?: string };
   classes: (Placeholder & { note?: string })[];
+  band?: Placeholder & { note?: string };
+  provocation?: Placeholder & { note?: string };
 };
 
 export const site = {
@@ -383,6 +385,28 @@ export const site = {
       ],
     },
     photoComingSoon: "Photo coming soon",
+    /** Alt text for public/photos/class-1…8 (what each photo actually shows). */
+    photoAlts: [
+      "RichProff teaching at the whiteboards in front of a packed lecture theatre",
+      "RichProff teaching a full classroom at the whiteboards",
+      "Students following a School of MTH class from the benches",
+      "Rows of students in a School of MTH class, notes open",
+      "A full lecture theatre during a School of MTH class",
+      "Students working through questions in the lecture theatre",
+      "Close-up of students taking notes during a class",
+      "RichProff writing working on the whiteboard as students follow",
+    ],
+  },
+
+  /** Photo moments added once real photos arrived (dates from the camera files). */
+  photos: {
+    band: {
+      src: "/photos/band",
+      alt: "A packed lecture theatre during a School of MTH class, with RichProff at the whiteboards",
+      caption: "A full lecture theatre, June 2026",
+    },
+    /** Steps gallery: one photo per step, cross-fading as the active step changes. */
+    steps: ["/photos/class-2", "/photos/class-8", "/photos/class-1", "/photos/class-7", "/photos/class-6"],
   },
 
   packages: {

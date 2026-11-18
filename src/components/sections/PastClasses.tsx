@@ -21,7 +21,7 @@ export function PastClasses() {
               {hasPhoto(i) ? (
                 <Photo
                   src={`/photos/class-${i + 1}`}
-                  alt={card.title}
+                  alt={p.photoAlts[i]}
                   width={1600}
                   height={1000}
                   className="aspect-[16/10] w-full rounded-[20px] object-cover"
@@ -59,7 +59,7 @@ export function PastClasses() {
               {hasPhoto(i + 2) ? (
                 <Photo
                   src={`/photos/class-${i + 3}`}
-                  alt={card.title}
+                  alt={p.photoAlts[i + 2]}
                   width={800}
                   height={600}
                   className="aspect-[4/3] w-full rounded-[20px] object-cover"

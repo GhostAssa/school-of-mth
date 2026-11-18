@@ -2,11 +2,21 @@
 
 Judgement calls made while building the v2 minimal redesign, recorded per `CLAUDE.md`.
 
-## Missing assets (CLAUDE.md §6)
+## Photos (added 19 Nov 2026)
 
-- **No tutor photo** (`assets-input/tutor.jpg` is missing). The Tutor section shows the specified placeholder: a `--panel` 4:5 rounded rectangle with a 120px "RP" InitialAvatar and the three-bar mark. The Contact person row shows a 56px "RP" avatar. Drop `tutor.jpg` into `assets-input/` and run `npm run assets` to swap both in.
-- **No class photos.** All eight slots render the graph-paper placeholder card with a rotating `∫ / Δ / √` glyph and a "Photo coming soon" chip. The dark provocation section therefore uses the plain `--night` background with the navy glow (IMAGERY.md §3).
-- `scripts/photos.mjs` writes `src/content/generated-assets.json`. Components read that manifest, so real photos appear automatically after the script runs.
+- **Portrait:** the original `IMG_5841.HEIC` was decoded with ffmpeg (sharp has no HEVC decoder) at the full 3024×4032 and saved as `assets-input/tutor.jpg`. The later WhatsApp copy (`IMG-20260904-WA0029.jpg`, 756×1008) is the same shot but heavily compressed, so the HEIC decode is used. The 4:5 crop is anchored to the top to keep headroom. The 56px avatar is a separate head-and-shoulders crop so the face reads at that size.
+- **Class photos** come from two sessions, 26 Apr 2026 and 12 Jun 2026 (dates from the camera filenames):
+  - `class-1` = 20260612_103811 (packed lecture theatre, RichProff at the boards): featured card 1 and the provocation background.
+  - `class-2` = 20260426_171032 (whiteboard classroom): featured card 2.
+  - `class-3`…`class-6` = 20260426_171051, 20260426_174450, 20260612_103855, 20260612_103909.
+  - `class-7` and `class-8` are close-up crops of 20260612_103909 (students taking notes) and 20260426_171051 (RichProff working at the whiteboard). The 8160px originals keep them sharp, and they fill all six small cards without repeating a featured photo.
+  - `band` = 20260612_103855, shown wide.
+- **Colour treatment:** IMAGERY.md's `tint({ r: 246, g: 249, b: 255 })` turns photos near-greyscale in sharp, because tint replaces the colour rather than shifting it. A gentle per-channel `linear` lift and cool shift is used instead.
+- **Photo moments beyond the brief**, so the page reads less like a wall of text:
+  - a full-width class photo under the intro (21:9 on desktop, 4:3 on phones, cropped towards RichProff), with the caption "A full lecture theatre, June 2026" (date from the file);
+  - on desktop, a sticky 4:5 photo beside the Steps list that cross-fades to a different class photo as each step becomes active (decorative, `aria-hidden`).
+- The past-class **titles and chips are still placeholders**: the photos show real classes, but RichProff needs to confirm which class each one was.
+- Every fallback (graph-paper cards, the RP avatar) still works if a photo is removed. `scripts/photos.mjs` writes `src/content/generated-assets.json`, and components read that manifest.
 
 ## Content
 

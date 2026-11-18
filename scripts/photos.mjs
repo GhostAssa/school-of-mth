@@ -1,6 +1,8 @@
 // IMAGERY.md §0 — process RichProff's raw photos from assets-input/.
 //   tutor.jpg   → public/photos/tutor.{avif,webp,jpg} (4:5, 1200×1500) + public/brand/avatar.png (112px circle)
 //   class-N.jpg → public/photos/class-N.{avif,webp,jpg} (16:10 @1600w for 1–2, 4:3 @800w for the rest)
+//   band.jpg    → public/photos/band.* (21:9 @2000w, the wide photo under the intro)
+//   class-1     → public/photos/provocation.* (greyscale, pre-blurred, for the dark section at 20%)
 // Natural colour with lifted shadows and a subtle cool white balance; EXIF stripped; each file < 220 kB.
 // Missing files are recorded in src/content/generated-assets.json so the site renders its placeholders.
 import sharp from "sharp";
@@ -17,8 +19,9 @@ const treat = (img) =>
   img
     .rotate() // honour EXIF orientation before it is stripped
     .modulate({ saturation: 0.95, brightness: 1.02 })
-    .linear(0.96, 8) // lift the shadows a touch
-    .tint({ r: 246, g: 249, b: 255 });
+    // Lift the shadows a touch and cool the white balance slightly. (sharp's tint() replaces the
+    // chroma, which turns photos near-greyscale, so a per-channel linear shift is used instead.)
+    .linear([0.95, 0.96, 0.98], [6, 8, 12]);
 
 /** Write AVIF/WebP/JPG, stepping quality down until each is under 220 kB. */
 async function writeSet(pipeline, base) {
@@ -36,15 +39,19 @@ async function writeSet(pipeline, base) {
 }
 
 async function main() {
-  const manifest = { tutor: {}, classes: [] };
+  const manifest = { tutor: {}, classes: [], band: {}, provocation: {} };
 
   const tutor = findInput("tutor");
   if (tutor) {
-    const base = treat(sharp(tutor)).resize(1200, 1500, { fit: "cover", position: sharp.strategy.attention });
+    const base = treat(sharp(tutor)).resize(1200, 1500, { fit: "cover", position: "north" });
     await writeSet(base, join(PHOTOS, "tutor"));
     const circle = Buffer.from('<svg width="112" height="112"><circle cx="56" cy="56" r="56"/></svg>');
+    // Head-and-shoulders square for the small avatar, so the face reads at 56px.
+    const meta = await sharp(tutor).metadata();
+    const side = Math.round(meta.width * 0.5);
     await treat(sharp(tutor))
-      .resize(112, 112, { fit: "cover", position: sharp.strategy.attention })
+      .extract({ left: Math.round(meta.width * 0.23), top: Math.round(meta.height * 0.12), width: side, height: side })
+      .resize(112, 112)
       .composite([{ input: circle, blend: "dest-in" }])
       .png()
       .toFile(join(BRAND, "avatar.png"));
@@ -65,6 +72,19 @@ async function main() {
     manifest.classes.push({});
     log("photos", `class-${n} → photos/class-${n}.* (${w}×${h})`);
   }
+
+  const band = findInput("band");
+  if (band) {
+    await writeSet(treat(sharp(band)).resize(2000, 857, { fit: "cover", position: sharp.strategy.attention }), join(PHOTOS, "band"));
+    log("photos", "band → photos/band.* (2000×857)");
+  } else manifest.band = { placeholder: true, note: "assets-input/band.jpg missing" };
+
+  // IMAGERY.md §3: class-1 as the provocation background (greyscale, blurred 12px at display size).
+  const bg = findInput("class-1");
+  if (bg) {
+    await writeSet(sharp(bg).rotate().resize(1600, 900, { fit: "cover" }).greyscale().blur(10), join(PHOTOS, "provocation"));
+    log("photos", "class-1 → photos/provocation.* (greyscale, blurred)");
+  } else manifest.provocation = { placeholder: true, note: "assets-input/class-1.jpg missing" };
 
   writeManifest(manifest);
   const missing = manifest.classes.filter((c) => c.placeholder).length;
