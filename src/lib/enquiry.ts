@@ -1,5 +1,5 @@
 import { site, type TileId } from "@/content/site";
-import { isEarlyBird } from "./countdown";
+import { isEarlyBird } from "./dates";
 
 /** ₦15,000 — always formatted the same on server and client. */
 export function naira(amount: number) {

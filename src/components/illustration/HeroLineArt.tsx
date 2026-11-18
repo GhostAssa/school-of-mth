@@ -90,14 +90,16 @@ const symbols: (Stroke & { b: number })[] = [
 const delay = (x = 0): CSSProperties => ({ "--d": `${((x / 1440) * 1.3).toFixed(2)}s` }) as CSSProperties;
 const cls = (t: Tone, extra = "d") => `${extra} t-${t}`;
 
-export function HeroLineArt() {
+/** `crop` renders a fixed slice of the composition (used by the promo panels). */
+export function HeroLineArt({ crop, className, strokeWidth }: { crop?: string; className?: string; strokeWidth?: number }) {
   return (
     <svg
-      viewBox="0 0 1440 450"
-      preserveAspectRatio="xMidYMax slice"
+      viewBox={crop ?? "0 0 1440 450"}
+      preserveAspectRatio={crop ? "xMidYMid meet" : "xMidYMax slice"}
       role="img"
       aria-label={site.hero.illustrationLabel}
-      className="art block aspect-[1.6/1] w-full md:aspect-[3.2/1]"
+      className={`art block ${className ?? "aspect-[1.6/1] w-full md:aspect-[3.2/1]"}`}
+      style={strokeWidth ? { strokeWidth } : undefined}
     >
       <defs>
         <linearGradient id="art-grid" gradientUnits="userSpaceOnUse" x1="40" y1="0" x2="540" y2="0">

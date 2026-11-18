@@ -1,5 +1,5 @@
 // `npm run assets` — the whole image pipeline, re-runnable whenever RichProff swaps photos in.
-// brand → next build → next start → promo screenshots.
+// photos → brand → next build → next start → promo screenshots.
 import { spawn, spawnSync } from "node:child_process";
 import { ROOT, log } from "./lib.mjs";
 
@@ -24,6 +24,7 @@ async function waitFor(url, timeoutMs = 60_000) {
 }
 
 async function main() {
+  run("node", ["scripts/photos.mjs"]);
   run("node", ["scripts/brand.mjs"]);
 
   if (process.argv.includes("--skip-promo")) return;
@@ -37,6 +38,7 @@ async function main() {
   });
   try {
     await waitFor(`http://localhost:${PORT}/promo`);
+    process.env.PROMO_BASE_URL = `http://localhost:${PORT}`;
     run("node", ["scripts/export-promo.mjs"]);
   } finally {
     if (process.platform === "win32") spawnSync("taskkill", ["/pid", String(server.pid), "/T", "/F"]);

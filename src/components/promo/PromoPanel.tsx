@@ -1,130 +1,108 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { site } from "@/content/site";
-import { Mark } from "../brand/Mark";
+import { naira } from "@/lib/enquiry";
+import { Logo } from "../brand/Logo";
+import { HeroLineArt } from "../illustration/HeroLineArt";
+
+const OFFSETS = [0, 0.35, 0.08, 0.25];
+// Each panel's pastel wash bleeds in from a different corner.
+const WASH = ["100% 0%", "0% 100%", "100% 100%", "0% 0%"];
 
 /**
- * A 1080×1920 promo panel (IMAGERY.md §5), styled like an app-store feature screenshot.
- * Rendered at full size on /promo for the PNG export, and scaled down in phone frames on the site.
+ * A 1080×1920 promo panel (IMAGERY.md §7) in the minimal look: white with a pastel wash,
+ * the logo, a blue eyebrow, a big staggered headline with one phrase in blue, the three-bar
+ * mark, a supporting element, a solid pill with a navy offset shadow and the phone number.
+ * Rendered full size on /promo for the PNG export; the site shows the exported PNGs.
  */
 export function PromoPanel({ n }: { n: 1 | 2 | 3 | 4 }) {
   const panel = site.promo.panels[n - 1];
   return (
     <div
       data-panel={n}
-      className="relative flex h-[1920px] w-[1080px] flex-col overflow-hidden bg-ink text-white"
+      className="relative flex h-[1920px] w-[1080px] flex-col overflow-hidden bg-white px-[96px] pt-[110px] pb-[100px] text-ink"
       style={{
-        backgroundImage:
-          "linear-gradient(rgba(47,123,255,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(47,123,255,0.06) 1px, transparent 1px)",
-        backgroundSize: "48px 48px",
+        background: `radial-gradient(circle at ${WASH[n - 1]}, rgb(127 184 255 / 0.3) 0%, var(--ice) 26%, rgb(255 255 255 / 0) 52%), #fff`,
       }}
     >
-      {/* logo */}
-      <div className="flex items-center gap-5 px-[96px] pt-[120px]">
-        <Mark className="h-[84px] w-[84px]" />
-        <div className="flex flex-col leading-none">
-          <span className="font-sans text-[30px] font-medium text-grey">School of</span>
-          <span className="font-display text-[56px] font-bold tracking-[-0.035em]">MTH</span>
-        </div>
+      <div style={{ zoom: 1.5 }}>
+        <Logo size="lg" />
       </div>
 
-      {/* caption */}
-      <h2 className="mt-[96px] px-[96px] font-display text-[112px] leading-[0.98] font-bold tracking-[-0.04em]">
-        {panel.caption.map((part, i) =>
-          typeof part === "string" ? (
-            <span key={i}>{part}</span>
-          ) : (
-            <span key={i} className="text-blue">
-              {part.blue}
-            </span>
-          ),
-        )}
-      </h2>
+      <p className="eyebrow mt-[100px] !text-[30px] !tracking-[0.14em] text-blue">{panel.eyebrow}</p>
+      <h1 className="mt-[40px] text-[120px] leading-[1.04] font-semibold tracking-[-0.03em]">
+        {panel.headline.map((line, i) => (
+          <span key={i} className="block" style={{ marginLeft: `${OFFSETS[i] * 1}em` } as CSSProperties}>
+            {line.map((part, j) =>
+              typeof part === "string" ? (
+                <span key={j}>{part}</span>
+              ) : (
+                <span key={j} className="text-blue">
+                  {part.blue}
+                </span>
+              ),
+            )}
+          </span>
+        ))}
+      </h1>
+      <div className="mt-[56px]">
+        <svg width="120" height="54" viewBox="0 0 40 18" aria-hidden>
+          {[40, 32, 24].map((w, i) => (
+            <rect key={w} x="0" y={i * 7} width={w} height="4" rx="2" fill={["var(--navy)", "var(--blue-bright)", "var(--sky)"][i]} />
+          ))}
+        </svg>
+      </div>
 
-      {/* visual */}
-      <div className="relative flex flex-1 items-center justify-center px-[96px]">{visuals[n]}</div>
+      <div className="flex flex-1 items-center">{visuals[n]}</div>
 
-      {/* small line + footer */}
-      <div className="px-[96px] pb-[110px]">
-        <p className="font-display text-[56px] font-bold tracking-[-0.03em] text-blue-soft">{panel.small}</p>
-        <div className="mt-10 flex items-center justify-between border-t border-line pt-10 font-mono text-[30px] tracking-[0.06em] text-grey uppercase">
-          <span>{site.promo.footer}</span>
-          <span className="h-4 w-4 rounded-full bg-blue" />
-        </div>
+      <div className="flex flex-col items-start gap-[56px]">
+        <span
+          className="inline-flex h-[124px] items-center gap-[28px] rounded-full bg-blue px-[60px] text-[40px] font-medium tracking-[0.06em] text-white uppercase"
+          style={{ boxShadow: "10px 10px 0 var(--navy)" }}
+        >
+          <svg width="40" height="36" viewBox="0 0 18 16" aria-hidden>
+            {["var(--white)", "var(--sky)", "var(--ice)"].map((c, i) => (
+              <rect key={c} x={i * 7} y="0" width="4" height="16" rx="2" fill={c} />
+            ))}
+          </svg>
+          {panel.pill}
+        </span>
+        <p className="text-[34px] tracking-[0.04em] text-grey">{site.promo.footer}</p>
       </div>
     </div>
   );
 }
 
-const floating = [
-  { g: "π", x: "8%", y: "14%", s: 90, o: 0.9 },
-  { g: "∫", x: "80%", y: "6%", s: 130, o: 0.8 },
-  { g: "√", x: "88%", y: "40%", s: 80, o: 0.6 },
-  { g: "∑", x: "70%", y: "24%", s: 70, o: 0.5 },
-  { g: "Δ", x: "12%", y: "62%", s: 64, o: 0.5 },
-  { g: "∞", x: "92%", y: "66%", s: 72, o: 0.4 },
-];
-
-const topics = ["Quadratics", "Trig identities", "Logarithms", "Limits", "Differentiation", "Integration"];
-
 const visuals: Record<1 | 2 | 3 | 4, ReactNode> = {
-  1: (
-    <div className="relative h-full w-full">
-      {floating.map((f) => (
-        <span
-          key={f.g}
-          className="absolute font-mono text-blue"
-          style={{ left: f.x, top: f.y, fontSize: f.s, opacity: f.o }}
-        >
-          {f.g}
-        </span>
-      ))}
-    </div>
-  ),
+  1: <HeroLineArt crop="350 120 540 300" strokeWidth={1.3} className="w-full" />,
   2: (
-    <div className="flex flex-col items-start">
-      <span className="relative font-display text-[120px] font-bold tracking-[-0.04em] text-grey">
-        ₦20,000
-        <span className="absolute top-1/2 left-[-2%] h-[10px] w-[104%] -rotate-6 rounded-full bg-blue" />
+    <div className="flex flex-col">
+      <span className="text-[72px] font-medium tracking-[-0.02em] text-grey line-through decoration-[5px]">
+        {naira(site.pricing.normal.both)}
       </span>
-      <span className="mt-4 font-display text-[250px] leading-[0.9] font-bold tracking-[-0.05em] text-white">
-        ₦15,000
+      <span className="text-[230px] leading-[0.95] font-semibold tracking-[-0.045em] text-ink">
+        {naira(site.pricing.earlyBird.both)}
       </span>
-      <span className="mt-10 inline-flex h-[84px] items-center rounded-full bg-blue px-10 font-mono text-[34px] font-medium tracking-[0.08em] text-ink uppercase">
-        Both courses · 25% off
+      <span className="mt-[28px] text-[40px] text-grey">
+        {`Both courses · ${naira(site.pricing.earlyBird.perCourse)} per course`}
       </span>
     </div>
   ),
   3: (
-    <div className="grid w-full grid-cols-2 gap-6">
-      {topics.map((t, i) => (
-        <div
-          key={t}
-          className={`flex h-[200px] flex-col justify-between rounded-[40px] border p-10 ${i % 3 === 0 ? "border-blue bg-blue text-ink" : "border-line bg-ink-2 text-white"}`}
-        >
-          <span className="font-mono text-[28px] tracking-[0.08em] uppercase opacity-70">
-            {i < 3 ? "MTH101" : "MTH102"}
-          </span>
-          <span className="font-display text-[50px] leading-none font-bold tracking-[-0.03em]">{t}</span>
-        </div>
+    <ul className="flex flex-wrap gap-[24px]">
+      {site.promo.topics.list.map((t) => (
+        <li key={t} className="rounded-full bg-ice px-[44px] py-[26px] text-[44px] leading-none font-medium tracking-[0.04em] text-blue uppercase">
+          {t}
+        </li>
       ))}
-    </div>
+    </ul>
   ),
   4: (
-    <div className="flex flex-col items-center">
-      <div className="w-[560px] overflow-hidden rounded-[56px] border border-line bg-ink-2 text-center">
-        <div className="bg-blue py-8 font-mono text-[40px] font-medium tracking-[0.16em] text-ink uppercase">
-          Friday · 2027
-        </div>
-        <div className="py-16">
-          <div className="font-display text-[260px] leading-[0.85] font-bold tracking-[-0.05em]">22</div>
-          <div className="mt-6 font-display text-[110px] leading-none font-bold tracking-[-0.03em] text-blue-soft">
-            JAN
-          </div>
-        </div>
-      </div>
-      <span className="mt-16 inline-flex h-[120px] items-center gap-6 rounded-full bg-blue px-16 font-sans text-[46px] font-semibold text-ink">
-        Enroll now <span aria-hidden>»</span>
-      </span>
+    <div
+      className="flex h-[440px] w-[420px] flex-col items-center justify-center rounded-[48px] border-[4px] border-ink bg-white"
+      style={{ boxShadow: "14px 14px 0 var(--sky)" }}
+    >
+      <span className="text-[64px] font-semibold tracking-[0.14em] text-blue">JAN</span>
+      <span className="text-[240px] leading-[0.9] font-semibold tracking-[-0.05em] text-ink">22</span>
     </div>
   ),
 };

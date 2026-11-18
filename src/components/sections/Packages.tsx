@@ -5,6 +5,7 @@ import { site } from "@/content/site";
 import { getCountdown, useNow } from "@/lib/countdown";
 import { buildEnquiry, naira, whatsappLink } from "@/lib/enquiry";
 import { ArrowLink } from "../ui/ArrowLink";
+import { Countdown } from "../ui/Countdown";
 import { LongArrow } from "../ui/Icons";
 import { StaggerHeading } from "../ui/StaggerHeading";
 import { Chip, Eyebrow, PlaceholderBadge } from "../ui/Text";
@@ -45,15 +46,7 @@ export function Packages() {
             <p className="meta text-grey line-through decoration-grey">{naira(pricing.normal.both)}</p>
             <p className={`stat !text-[44px] ${open ? "text-ink" : "text-grey"}`}>{naira(pricing.earlyBird.both)}</p>
             <p className="mt-3 text-grey">{earlyBird.body}</p>
-            {open && (
-              <p className="mt-5 inline-flex items-baseline gap-2">
-                <span className="eyebrow text-grey">Ends in</span>
-                <span className="font-mono text-[14px] font-medium text-ink tabular-nums" aria-hidden>
-                  {countdown.text}
-                </span>
-                <span className="sr-only">{countdown.spoken}</span>
-              </p>
-            )}
+            {open && <Countdown now={now} label="Ends in" className="mt-5" />}
             <div className="mt-auto pt-8">
               {open ? (
                 <ArrowLink href={register}>{earlyBird.cta}</ArrowLink>

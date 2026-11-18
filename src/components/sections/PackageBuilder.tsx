@@ -6,6 +6,7 @@ import { site, type Tile, type TileId } from "@/content/site";
 import { getCountdown, useNow } from "@/lib/countdown";
 import { buildEnquiry, naira } from "@/lib/enquiry";
 import { EASE } from "@/lib/useReducedMotion";
+import { Countdown } from "../ui/Countdown";
 import { CheckIcon, CloseIcon, CopyIcon, LongArrow } from "../ui/Icons";
 import { PillButton } from "../ui/PillButton";
 import { StaggerHeading } from "../ui/StaggerHeading";
@@ -154,15 +155,7 @@ export function PackageBuilder() {
                 {enquiry.price !== null ? naira(enquiry.price) : "—"}
               </strong>
             </p>
-            {countdown.earlyBird && (
-              <p className="inline-flex items-baseline gap-2">
-                <span className="eyebrow text-grey">{countdown.label}</span>
-                <span className="font-mono text-[14px] font-medium text-ink tabular-nums" aria-hidden>
-                  {countdown.text}
-                </span>
-                <span className="sr-only">{countdown.spoken}</span>
-              </p>
-            )}
+            {countdown.earlyBird && <Countdown now={now} />}
           </div>
 
           <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-8">

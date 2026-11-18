@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { site } from "@/content/site";
+import { naira } from "@/lib/enquiry";
 
 export const alt = site.meta.title;
 export const size = { width: 1200, height: 630 };
@@ -9,14 +10,14 @@ export const contentType = "image/png";
 
 const fontFile = (name: string) => readFile(join(process.cwd(), "src/app/og-fonts", name));
 
-/** IMAGERY.md §1 — ink background, the mark large on the left, course codes and Early Bird on the right. */
+/**
+ * OG image (IMAGERY.md §1): white with a pastel wash from the bottom-right, the eyebrow,
+ * a staggered two-line headline, the three-bar mark and the Early Bird line.
+ */
 export default async function OpengraphImage() {
-  // Committed OFL font subsets (latin + latin-ext, which carries ₦), so the build needs no font fetch.
-  const [sgLatin, sgExt, jbLatin] = await Promise.all([
-    fontFile("space-grotesk-700-latin.woff"),
-    fontFile("space-grotesk-700-latin-ext.woff"),
-    fontFile("jetbrains-mono-500-latin.woff"),
-  ]);
+  // Committed Poppins files (OFL; they include ₦), so the build needs no font fetch.
+  const [regular, semibold] = await Promise.all([fontFile("poppins-400.woff"), fontFile("poppins-600.woff")]);
+  const bars = ["#0A1F5C", "#2F7BFF", "#7FB8FF"];
   return new ImageResponse(
     (
       <div
@@ -24,48 +25,38 @@ export default async function OpengraphImage() {
           width: "100%",
           height: "100%",
           display: "flex",
-          alignItems: "center",
-          fontFamily: "Space Grotesk",
-          background: "#05070D",
-          backgroundImage:
-            "linear-gradient(rgba(47,123,255,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(47,123,255,0.07) 1px, transparent 1px)",
-          backgroundSize: "40px 40px",
-          padding: "0 80px",
-          gap: 56,
+          flexDirection: "column",
+          justifyContent: "center",
+          padding: "0 96px",
+          fontFamily: "Poppins",
+          background:
+            "radial-gradient(circle at 100% 100%, rgba(127,184,255,0.35) 0%, #EAF2FF 28%, rgba(255,255,255,0) 52%), #FFFFFF",
         }}
       >
-        <svg width="250" height="250" viewBox="0 0 100 100">
-          <path
-            d="M14 58 L30 80 L58 16 L90 16"
-            fill="none"
-            stroke="#2F7BFF"
-            strokeWidth="12"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-        <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 30, color: "#8A94AD" }}>School of MTH</div>
-          <div style={{ fontSize: 84, color: "#FFFFFF", fontWeight: 700, letterSpacing: -3, lineHeight: 1, marginTop: 16 }}>
-            MTH101 &amp; MTH102
+        <div style={{ display: "flex", fontSize: 22, fontWeight: 600, letterSpacing: 3, color: "#1F5FE0" }}>
+          SCHOOL OF MTH · RICHPROFF
+        </div>
+        <div style={{ display: "flex", flexDirection: "column", marginTop: 28, color: "#0E0F12", fontWeight: 600 }}>
+          <span style={{ fontSize: 104, letterSpacing: -3, lineHeight: 1.05 }}>MTH101 &amp; MTH102</span>
+          <span style={{ fontSize: 104, letterSpacing: -3, lineHeight: 1.05, marginLeft: 36 }}>made clear.</span>
+        </div>
+        <div style={{ display: "flex", alignItems: "center", gap: 20, marginTop: 44 }}>
+          <div style={{ display: "flex", gap: 6, alignItems: "flex-end" }}>
+            {bars.map((c) => (
+              <div key={c} style={{ width: 8, height: 40, borderRadius: 4, background: c }} />
+            ))}
           </div>
-          {/* JetBrains Mono has no ₦ glyph, so that one character is set in Space Grotesk. */}
-          <div style={{ display: "flex", fontSize: 32, color: "#A9C8FF", marginTop: 32, fontFamily: "JetBrains Mono" }}>
-            <span>Early Bird&nbsp;</span>
-            <span style={{ fontFamily: "Space Grotesk Ext" }}>₦</span>
-            <span>15,000 · ends 25 Dec 2026</span>
-          </div>
-          <div style={{ fontSize: 26, color: "#8A94AD", marginTop: 14 }}>Taught by RichProff · Classes start 22 Jan 2027</div>
+          <span style={{ fontSize: 30, color: "#5F6675" }}>
+            {`Early Bird ${naira(site.pricing.earlyBird.both)} · ends 25 Dec 2026`}
+          </span>
         </div>
       </div>
     ),
     {
       ...size,
       fonts: [
-        { name: "Space Grotesk", data: sgLatin, weight: 700, style: "normal" },
-        // Satori uses one file per family name, so the latin-ext subset gets its own name.
-        { name: "Space Grotesk Ext", data: sgExt, weight: 700, style: "normal" },
-        { name: "JetBrains Mono", data: jbLatin, weight: 500, style: "normal" },
+        { name: "Poppins", data: regular, weight: 400, style: "normal" },
+        { name: "Poppins", data: semibold, weight: 600, style: "normal" },
       ],
     },
   );

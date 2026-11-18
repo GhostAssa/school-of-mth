@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 52" width="150" height="52">
+  <g transform="scale(0.52)"><path d="M14 58 L30 80 L58 16 L90 16" fill="none" stroke="#1F5FE0" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="58" y="20" font-family="Poppins, 'Segoe UI', Arial, sans-serif" font-weight="400" font-size="14" fill="#5F6675">School of</text>
+  <text x="57" y="45" font-family="Poppins, 'Segoe UI', Arial, sans-serif" font-weight="600" font-size="26" letter-spacing="-0.5" fill="#0E0F12">MTH</text>
+</svg>

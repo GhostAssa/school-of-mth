@@ -8,12 +8,12 @@ export const metadata: Metadata = {
 };
 
 /**
- * Promo-screen renderer (IMAGERY.md §5). `/promo` shows all four panels;
+ * Promo-screen renderer (IMAGERY.md §7). `/promo` shows all four panels;
  * `/promo?panel=N` shows one at 1080×1920 for scripts/export-promo.mjs to screenshot.
  */
 export default function PromoPage() {
   return (
-    <main className="min-h-screen bg-ink-3">
+    <main className="min-h-screen bg-panel">
       <Suspense fallback={null}>
         <PromoRenderer />
       </Suspense>

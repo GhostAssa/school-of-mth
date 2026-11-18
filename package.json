@@ -1,6 +1,6 @@
 {
   "name": "school-of-mth",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "engines": {
     "node": ">=20"
@@ -12,8 +12,7 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "assets": "node scripts/assets.mjs",
-    "assets:portrait": "node scripts/portrait.mjs",
-    "assets:wins": "node scripts/wins.mjs",
+    "assets:photos": "node scripts/photos.mjs",
     "assets:brand": "node scripts/brand.mjs",
     "assets:promo": "node scripts/export-promo.mjs"
   },
