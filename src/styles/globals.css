@@ -97,7 +97,8 @@
 
 /* ───────────────────────── Type scale (DESIGN.md §1) ───────────────────────── */
 @utility h1 {
-  font-size: 40px;
+  /* 40px from 425px up; slightly smaller below so line 2 never orphans a word (DECISIONS.md). */
+  font-size: clamp(31px, 9.4vw, 40px);
   font-weight: 600;
   letter-spacing: -0.025em;
   line-height: 1.05;
@@ -212,6 +213,7 @@
   contain-intrinsic-size: auto 900px;
 }
 
+@layer components {
 /* ───────────────────────── Pastel washes (DESIGN.md §1) ─────────────────────────
    A radial --ice / --sky 25% wash bleeding in from one corner, ≤ 40% of the section. */
 .wash {
@@ -437,6 +439,12 @@
     translate: 0 4px;
   }
 }
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+/* Stroke width compensates for the slice scaling so lines stay ~1.5px on screen. */
 .art {
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -445,13 +453,39 @@
 }
 @media (min-width: 768px) {
   .art {
-    stroke-width: 2.1;
+    stroke-width: 2.8;
+  }
+}
+@media (min-width: 1024px) {
+  .art {
+    stroke-width: 2.2;
   }
 }
 @media (min-width: 1280px) {
   .art {
-    stroke-width: 1.6;
+    stroke-width: 1.8;
   }
+}
+.art .t-sky {
+  stroke: var(--sky);
+}
+.art .t-blue {
+  stroke: var(--blue-bright);
+}
+.art .t-navy {
+  stroke: var(--navy);
+  stroke-opacity: 0.6;
+}
+.art .t-cloud {
+  stroke: var(--sky);
+  stroke-opacity: 0.5;
+}
+.art .t-grid {
+  stroke: url(#art-grid);
+}
+.art .fade {
+  animation: fade-in 0.8s var(--ease) both;
+  animation-delay: var(--d, 0s);
 }
 .art .d {
   stroke-dasharray: 1;
@@ -476,6 +510,7 @@
 .art .bob {
   animation: bob 4s ease-in-out infinite;
   animation-delay: var(--b, 0s);
+}
 }
 
 /* ───────────────────────── Paused animations (CLAUDE.md §5) ─────────────────────────
