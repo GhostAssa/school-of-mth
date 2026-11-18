@@ -2,24 +2,22 @@
 
 import { m, type Variants } from "framer-motion";
 import type { ReactNode } from "react";
-import { EASE, useReducedMotion } from "@/lib/useReducedMotion";
+import { EASE } from "@/lib/useReducedMotion";
 
 /**
- * Section reveal (DESIGN.md §4): children fade and rise 24px, staggered 80ms,
- * once at 20% visibility. Reduced motion: a plain fade.
+ * Section reveal (DESIGN.md §4): children fade and rise 16px over 600ms, staggered 70ms,
+ * once at 15% visibility. `data-reveal` lets CSS show the final state when paused / no JS.
  */
 export function Reveal({
   children,
   className,
   as = "div",
-  stagger = 0.08,
-  delay = 0,
+  stagger = 0.07,
 }: {
   children: ReactNode;
   className?: string;
-  as?: "div" | "ul" | "ol" | "section" | "header";
+  as?: "div" | "ul" | "ol";
   stagger?: number;
-  delay?: number;
 }) {
   const Tag = m[as];
   return (
@@ -27,35 +25,31 @@ export function Reveal({
       className={className}
       initial="hidden"
       whileInView="show"
-      viewport={{ once: true, amount: 0.2 }}
-      variants={{ hidden: {}, show: { transition: { staggerChildren: stagger, delayChildren: delay } } }}
+      viewport={{ once: true, amount: 0.15 }}
+      variants={{ hidden: {}, show: { transition: { staggerChildren: stagger } } }}
     >
       {children}
     </Tag>
   );
 }
 
+const item: Variants = {
+  hidden: { opacity: 0, y: 16 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } },
+};
+
 export function RevealItem({
   children,
   className,
   as = "div",
-  id,
 }: {
   children: ReactNode;
   className?: string;
-  as?: "div" | "li" | "p" | "span" | "h2" | "article";
-  id?: string;
+  as?: "div" | "li" | "p" | "article";
 }) {
-  const reduced = useReducedMotion();
-  const variants: Variants = reduced
-    ? { hidden: { opacity: 0 }, show: { opacity: 1, transition: { duration: 0.4 } } }
-    : {
-        hidden: { opacity: 0, y: 24 },
-        show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE } },
-      };
   const Tag = m[as];
   return (
-    <Tag id={id} className={className} variants={variants}>
+    <Tag data-reveal="" className={className} variants={item}>
       {children}
     </Tag>
   );

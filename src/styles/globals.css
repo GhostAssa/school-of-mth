@@ -271,20 +271,28 @@
     --x: calc(var(--o, 0) * 1em);
   }
 }
+@keyframes line-fade {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+@keyframes line-shift {
+  from {
+    translate: 0 0;
+  }
+}
+/* Below-the-fold headings arm on the server and play when scrolled into view (data-in). */
 .stagger[data-armed] .stagger-line {
   opacity: 0;
-  transform: translateY(20px);
-  translate: 0 0;
-  transition:
-    opacity 700ms var(--ease),
-    transform 700ms var(--ease),
-    translate 900ms var(--ease);
-  transition-delay: calc(var(--i, 0) * 90ms);
 }
-.stagger[data-armed][data-in] .stagger-line {
+.stagger[data-armed][data-in] .stagger-line,
+.stagger-load .stagger-line {
   opacity: 1;
-  transform: none;
-  translate: var(--x) 0;
+  animation:
+    line-fade 700ms var(--ease) both,
+    line-shift 900ms var(--ease) both;
+  animation-delay: calc(var(--i, 0) * 90ms + var(--delay, 0ms));
 }
 
 /* ───────────────────────── Three-bar equaliser (DESIGN.md §2) ───────────────────────── */
@@ -483,9 +491,7 @@ html[data-paused] .art .d {
 }
 html[data-paused] .stagger-line {
   opacity: 1 !important;
-  transform: none !important;
-  translate: var(--x) 0 !important;
-  transition: none !important;
+  animation: none !important;
 }
 html[data-paused] [data-reveal] {
   opacity: 1 !important;
