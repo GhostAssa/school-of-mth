@@ -1,0 +1,60 @@
+import { site } from "@/content/site";
+import { ArrowLink } from "../ui/ArrowLink";
+import { Photo, TutorPlaceholder } from "../ui/Photo";
+import { StatCounter } from "../ui/StatCounter";
+import { Eyebrow, PlaceholderBadge, TwoToneText } from "../ui/Text";
+
+/**
+ * Tutor (DESIGN.md §3.10): the 4:5 photo with an overlapping caption card, then the name,
+ * role, bio and link; a stats row of three count-up numbers underneath.
+ */
+export function Tutor() {
+  const t = site.tutor;
+  return (
+    <section id="tutor" aria-label="Your tutor" className="wash wash-tl section-y">
+      <div className="container-x">
+        <div className="grid items-center gap-16 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-24">
+          <div className="relative mx-auto w-full max-w-[460px] pb-8 md:mx-0">
+            {t.photo.placeholder ? (
+              <TutorPlaceholder className="aspect-[4/5] w-full rounded-[24px]" />
+            ) : (
+              <Photo
+                src={t.photo.src}
+                alt={t.photo.alt}
+                width={1200}
+                height={1500}
+                className="aspect-[4/5] w-full rounded-[24px] object-cover"
+              />
+            )}
+            <figure className="absolute inset-x-5 bottom-0 rounded-[20px] border border-line bg-white p-5 md:inset-x-6">
+              <p className="eyebrow text-ink">{t.name}</p>
+              <blockquote className="mt-2 text-[15px] leading-snug text-grey">
+                {t.quote.text}
+                <PlaceholderBadge show={!!t.quote.placeholder} />
+              </blockquote>
+            </figure>
+          </div>
+
+          <div>
+            <Eyebrow>{t.eyebrow}</Eyebrow>
+            <h2 className="h2 text-ink">{t.name}</h2>
+            <p className="mt-3 text-grey">{t.role}</p>
+            <TwoToneText text={t.bio} className="mt-8 max-w-[560px]" />
+            <PlaceholderBadge show={!!t.bio.placeholder} />
+            <ArrowLink href={site.contact.whatsapp} className="mt-10">
+              {t.link}
+            </ArrowLink>
+          </div>
+        </div>
+
+        <ul className="mt-16 grid grid-cols-1 divide-y divide-line border-y border-line sm:grid-cols-3 sm:divide-x sm:divide-y-0 lg:mt-24">
+          {t.stats.map((stat) => (
+            <li key={stat.label} className="py-8 sm:px-8 sm:first:pl-0">
+              <StatCounter stat={stat} />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}

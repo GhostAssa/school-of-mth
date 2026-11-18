@@ -15,17 +15,22 @@ const FILLS = ["bg-sky text-ink", "bg-ice text-blue", "bg-navy text-white"] as c
 
 /** Circle with initials; fills cycle sky → ice → navy by `index` (DESIGN.md §2). */
 export function InitialAvatar({
-  name,
+  name = "",
+  initials: given,
   index = 0,
   size = 44,
   className = "",
 }: {
-  name: string;
+  name?: string;
+  /** Use when the initials can't be derived from the name (e.g. RichProff → RP). */
+  initials?: string;
   index?: number;
   size?: number;
   className?: string;
 }) {
-  const initials = name
+  const initials =
+    given ??
+    name
     .replace(/[^A-Za-z ]/g, " ")
     .split(/\s+/)
     .filter(Boolean)
