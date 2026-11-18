@@ -267,6 +267,9 @@
   display: block;
   --x: calc(var(--o, 0) * 0.5em);
   translate: var(--x) 0;
+  /* The nudge never pushes a line past the container. */
+  width: fit-content;
+  max-width: calc(100% - var(--x));
 }
 @media (min-width: 768px) {
   .stagger-line {
