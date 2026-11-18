@@ -1,59 +1,54 @@
 /**
- * School of MTH — every word on the site.
+ * School of MTH — every word on the site (v2).
  *
  * Transcribed from CONTENT.md. Anything marked `placeholder: true` is sample copy
- * waiting for RichProff's real figures, quotes or photos. Edit this one file to
- * swap them in, then remove the flag. Remaining placeholders are listed in the
- * build output and shown with a small badge in `next dev` (never in production).
+ * waiting for RichProff's real figures, reviews or photos: edit it here and remove
+ * the flag. Remaining placeholders are printed as a table during `next build`.
+ *
+ * Conventions:
+ * - Headline arrays are the staggered lines (`/` in CONTENT.md).
+ * - `tt("lead ‖ rest")` is two-tone text: lead in --ink, rest in --grey.
  */
 
 import generated from "./generated-assets.json";
 
-/** Two-tone headline: `muted` is set in grey, `main` in full black/white. */
-export type TwoTone = { muted: string; main: string };
-
 export type Placeholder = { placeholder?: true };
 
-export type Stat = Placeholder & {
-  value: number;
-  decimals: number;
-  suffix: string;
-  display: string;
-  label: string;
-};
+/** Two-tone text (DESIGN.md §1): `lead` in ink, `rest` in grey, same paragraph. */
+export type TwoTone = { lead: string; rest: string };
 
-export type Win = Placeholder & {
-  chips: string[];
-  headline: string;
-  quote: string;
-  name: string;
-  role: string;
-  image: string;
-  imageAlt: string;
-  /** True while the card image is the generated "Photo coming soon" card. */
-  imagePlaceholder?: true;
-};
-
-export type Course = {
-  chip: string;
-  title: string;
-  description: string;
-  topics?: Placeholder & { items: string[] };
-  primary: boolean;
-  icon: "squared" | "integral" | "papers" | "chat";
-} & Placeholder;
+/** Split CONTENT.md's `‖` marker into the two tones. */
+function tt(text: string): TwoTone {
+  const [lead, rest = ""] = text.split("‖");
+  return { lead: lead.trim(), rest: rest.trim() };
+}
 
 export type FaqItem = Placeholder & { question: string; answer: string };
+export type Review = Placeholder & { quote: string; name: string; meta: string };
+export type Stat = Placeholder & { value: number; suffix: string; label: string };
+export type TileId = "mth101" | "mth102" | "examPrep" | "oneOnOne";
+export type Tile = Placeholder & {
+  id: TileId;
+  label: string;
+  kind: "course" | "extra";
+  /** How the tile reads inside the generated message. */
+  inMessage: string;
+};
 
 const WHATSAPP = "https://wa.me/2348115806175";
 const TEL = "tel:+2348115806175";
 const PHONE = "0811 580 6175";
 
+const assets = generated as {
+  tutor: Placeholder & { note?: string };
+  classes: (Placeholder & { note?: string })[];
+};
+
 export const site = {
   meta: {
-    title: "School of MTH — MTH101 & MTH102 Tutorials by RichProff",
+    title: "School of MTH — MTH101 & MTH102 tutorials by RichProff",
     description:
-      "Algebra, Trigonometry and Calculus for first-year students, taught by RichProff. Early Bird ₦15,000 for both courses until 25 December 2026. Classes start 22 January 2027.",
+      "First-year maths, made clear. Algebra, trigonometry and calculus with RichProff. Early Bird ₦15,000 for both courses until 25 December 2026. Classes start 22 January 2027.",
     url: "https://schoolofmth.vercel.app",
   },
 
@@ -68,348 +63,465 @@ export const site = {
     whatsapp: WHATSAPP,
     tel: TEL,
     city: "Ibadan",
-    location: "University of Ibadan",
     timeZone: "Africa/Lagos",
   },
 
+  courses: {
+    mth101: { code: "MTH101", name: "Algebra and Trigonometry" },
+    mth102: { code: "MTH102", name: "Calculus and Applications of Calculus" },
+  },
+
   dates: {
-    /** 25 Dec 2026 00:00 WAT */
-    earlyBirdEnds: "2026-12-25T00:00:00+01:00",
+    /** Early Bird ends 25 Dec 2026, treated as 23:59 WAT (CONTENT.md). */
+    earlyBirdEnds: "2026-12-25T23:59:00+01:00",
     earlyBirdEndsLabel: "25 December 2026",
     /** 22 Jan 2027 00:00 WAT */
     classesStart: "2027-01-22T00:00:00+01:00",
     classesStartLabel: "22 January 2027",
   },
 
-  courses: {
-    mth101: "MTH101 — Algebra and Trigonometry",
-    mth102: "MTH102 — Calculus and Applications of Calculus",
+  /** All prices in naira. Components format them; nothing is hard-coded elsewhere. */
+  pricing: {
+    earlyBird: { both: 15_000, perCourse: 7_500 },
+    normal: { both: 20_000, perCourse: 10_000 },
+    discountPercent: 25,
   },
 
-  nav: {
+  header: {
+    pill: "Talk to RichProff",
     links: [
-      { label: "Courses", href: "#courses" },
-      { label: "Track record", href: "#track-record" },
-      { label: "Process", href: "#process" },
-      { label: "Pricing", href: "#pricing" },
+      { label: "How it works", href: "#how-it-works" },
+      { label: "Build your package", href: "#build" },
+      { label: "Reviews", href: "#reviews" },
+      { label: "Your tutor", href: "#tutor" },
+      { label: "Packages", href: "#packages" },
       { label: "FAQ", href: "#faq" },
+      { label: "Contact", href: "#contact" },
     ],
-    cta: "Enroll now",
-    strip: {
-      left: "Ibadan",
-      centre: "Enrolling now",
-      right: "Early Bird",
-      rightAfter: "Session starts",
-    },
+    menuFooter: PHONE,
   },
 
   hero: {
-    eyebrow: "Algebra · Trigonometry · Calculus · Exam prep",
-    h1: {
-      muted: "School of MTH.",
-      // The two course codes get the scramble effect.
-      codes: ["MTH101", "MTH102"] as const,
-      line2: "MTH101 & MTH102,",
-      line3: "made simple.",
-    },
-    sub: "First-year maths, taught the friendly way by RichProff. Algebra, trigonometry and calculus, broken down until it clicks. Classes start 22 January 2027.",
-    primaryCta: "Book a free consult with RichProff",
-    secondaryCta: "View courses",
-    portraitAlt:
-      "Portrait of RichProff, the School of MTH tutor, drawn in thousands of small dots and maths symbols that drift away like dust.",
+    h1: ["The maths tutor", "for first-years who", "want it to click."],
+    tagline: ["Not another lecture.", "A class that clicks."],
+    pause: "Pause animations",
+    play: "Play animations",
+    illustrationLabel:
+      "Line drawing of a university campus turning into mathematics: a coordinate grid whose parabola becomes a hill, a clock tower, a lecture theatre, trees, a chalkboard with a sine wave and a compass drawing an arc.",
   },
 
-  problem: {
-    h2: { muted: "Maths can feel hard.", main: "It shouldn't stay that way." } as TwoTone,
-    intro:
-      "First-year maths trips up more students than almost any other course. Usually it isn't the subject. It's how it's taught.",
-    cards: [
-      {
-        icon: "book",
-        title: "Textbooks that lose you",
-        body: "Dense explanations that assume you already understand the topic.",
-      },
-      {
-        icon: "clock",
-        title: "Exam-hall blank-outs",
-        body: "Formulas that make sense in class and vanish the moment the paper lands.",
-      },
-      {
-        icon: "bubble",
-        title: "No one to ask",
-        body: "Big lecture halls make it hard to get your question answered before the next topic piles on.",
-      },
-      {
-        icon: "trend",
-        title: "Falling behind early",
-        body: "Miss one foundation in week two and week ten feels impossible.",
-      },
-    ] as const,
+  intro: {
+    text: tt(
+      "We don't rush through the syllabus. We start with where you're stuck. ‖ First we find the gaps, then we fill them, then we drill past questions until the exam hall feels familiar.",
+    ),
+    cta: "Talk to RichProff",
+    rating: { placeholder: true, score: "4.9", label: "Student rating" },
   },
 
-  coursesSection: {
-    eyebrow: "What we teach",
-    h2: { muted: "Built for first-year students.", main: "Two courses. One tutor." } as TwoTone,
-    cards: [
+  provocation: {
+    eyebrow: "Be honest",
+    h2: tt("What do you actually want ‖ from a maths tutorial?"),
+    items: [
       {
-        chip: "MTH101",
-        title: "Algebra & Trigonometry",
-        description:
-          "Equations, functions, identities and the foundations everything else is built on.",
-        topics: {
-          placeholder: true,
-          items: ["Sets", "Indices", "Logarithms", "Quadratics", "Trig identities", "Sequences"],
-        },
-        primary: true,
-        icon: "squared",
+        num: "01",
+        question: "You just want to pass?",
+        answer:
+          "Fair enough. Plenty of tutorials promise that, hand you past questions, and hope for the best.",
       },
       {
-        chip: "MTH102",
-        title: "Calculus & Applications",
-        description:
-          "Limits, derivatives, integrals, and how to actually use them in exam questions.",
-        topics: {
-          placeholder: true,
-          items: [
-            "Limits",
-            "Differentiation",
-            "Integration",
-            "Rates of change",
-            "Maxima & minima",
-            "Areas",
-          ],
-        },
-        primary: true,
-        icon: "integral",
+        num: "02",
+        question: "You want to really understand it?",
+        answer:
+          "Also fair. But understanding without exam practice can still leave you blank when the paper lands.",
       },
       {
-        chip: "Exam prep",
-        title: "Past questions, timed",
-        description: "Real past questions in the exact format your exam will use.",
-        primary: false,
-        icon: "papers",
+        num: "03",
+        question: "You want to understand it, and walk out of the exam confident?",
+        answer:
+          "Then you need both, from someone who knows how MTH101 and MTH102 are actually set. That's what every class here is built around.",
       },
-      {
-        chip: "Support",
-        title: "Stuck? Ask.",
-        description:
-          "Questions answered between classes, so you never sit on a confusion for a week.",
-        primary: false,
-        icon: "chat",
-        placeholder: true,
-      },
-    ] as Course[],
+    ],
+    closing: "That's where School of MTH starts.",
   },
 
-  trackRecord: {
-    eyebrow: "Track record",
-    h2: { muted: "Real students.", main: "Real results." } as TwoTone,
-    stats: [
-      { placeholder: true, value: 500, decimals: 0, suffix: "+", display: "500+", label: "Students taught" },
-      { placeholder: true, value: 92, decimals: 0, suffix: "%", display: "92%", label: "Pass rate" },
-      { placeholder: true, value: 6, decimals: 0, suffix: "", display: "6", label: "Cohorts run" },
-      { placeholder: true, value: 4.9, decimals: 1, suffix: "/5", display: "4.9/5", label: "Student rating" },
-    ] as Stat[],
+  steps: {
+    eyebrow: "How it works",
+    h2: ["Five steps.", "Each one for a reason."],
+    items: [
+      {
+        num: "01",
+        title: "Register",
+        body: "Lock in your seat for the 2026/2027 session. Early Bird closes 25 December 2026.",
+      },
+      {
+        num: "02",
+        title: "Find the gaps",
+        body: "In the first week we find the topics that trip you up, so nothing slips through.",
+      },
+      {
+        num: "03",
+        title: "Learn it properly",
+        body: "Classes that explain the why, not just the formula, in plain language.",
+      },
+      {
+        num: "04",
+        title: "Practise like it's the exam",
+        body: "Past questions and timed practice until the question style feels familiar.",
+      },
+      {
+        num: "05",
+        title: "Walk in ready",
+        body: "Revision before the exam, so you go in knowing what to expect.",
+      },
+    ],
+    after: tt("Already behind? ‖ Message RichProff and we'll work out where you should start."),
   },
 
-  wins: {
-    eyebrow: "Selected wins",
-    h2: { muted: "The proof is in the results.", main: "Here's some of it." } as TwoTone,
-    cards: [
+  builder: {
+    eyebrow: "Build your package",
+    h2: ["Take what you need.", "Skip what you don't."],
+    text: tt(
+      "Some students need both courses. Some only need calculus. ‖ Pick your blocks below and we'll write your enquiry for you.",
+    ),
+    hint: "Tap a block to add it. Tap it again to remove it.",
+    available: "Available",
+    selected: "Sign me up for",
+    empty: "Nothing picked yet",
+    tiles: [
+      { id: "mth101", label: "MTH101 — Algebra & Trigonometry", kind: "course", inMessage: "MTH101" },
+      { id: "mth102", label: "MTH102 — Calculus & Applications", kind: "course", inMessage: "MTH102" },
       {
+        id: "examPrep",
+        label: "Exam prep & past questions",
+        kind: "extra",
+        inMessage: "exam prep and past questions",
         placeholder: true,
-        imagePlaceholder: true,
-        chips: ["MTH102", "Cohort 4"],
-        headline: "From a carry-over scare to an A in calculus.",
-        quote:
-          "I went from dreading MTH102 to actually enjoying it. RichProff breaks things down until they click.",
-        name: "[Student name]",
-        role: "100L",
-        image: "/results/win-1",
-        imageAlt: "Placeholder image: photo coming soon",
       },
       {
+        id: "oneOnOne",
+        label: "Extra one-on-one help",
+        kind: "extra",
+        inMessage: "extra one-on-one help",
         placeholder: true,
-        imagePlaceholder: true,
-        chips: ["MTH101", "Exam prep"],
-        headline: "Top of the class in algebra.",
-        quote: "He doesn't just teach the topic. He teaches how the exam asks it.",
-        name: "[Student name]",
-        role: "100L",
-        image: "/results/win-2",
-        imageAlt: "Placeholder image: photo coming soon",
       },
-      {
-        placeholder: true,
-        imagePlaceholder: true,
-        chips: ["Marathon class", "Coordinate geometry"],
-        headline: "A full lecture theatre for a 2-day marathon.",
-        quote: "Five hours on a Saturday and nobody left early.",
-        name: "[Student name]",
-        role: "100L",
-        image: "/results/win-3",
-        imageAlt: "Placeholder image: photo coming soon",
-      },
-    ] as Win[],
-    accolades: {
+    ] as Tile[],
+    /**
+     * PLACEHOLDER: is single-course registration allowed at the per-course price?
+     * If RichProff says no, set `allowed: false`: the two course tiles then move together
+     * and `note` is shown.
+     */
+    singleCourse: {
       placeholder: true,
-      items: [
-        "Best tutorial, Faculty of Science 2026",
-        "Featured by [Campus media]",
-        "[Award / recognition]",
-        "[Partner / association]",
+      allowed: true,
+      note: "Both courses are taught together this session",
+    },
+    messageLabel: "Your message, already written",
+    copy: "Copy",
+    copied: "Copied",
+    copyFallback: "Press Ctrl/Cmd + C",
+    priceLabel: "Your price:",
+    cta: "Send on WhatsApp",
+    helper:
+      "Tap Send and WhatsApp opens with your message ready. RichProff will know exactly what you need before he replies.",
+    /** Message templates (CONTENT.md §3.6). Filled in by lib/enquiry.ts. */
+    templates: {
+      none: "Hi RichProff, I'm having a look around and would like to know more about School of MTH.",
+      courses:
+        "Hi RichProff, I'd like to register for {courses} for the 2026/2027 session. I saw the {priceLabel} price of {price}.{extras} What are the next steps?",
+      extrasInCourses: " I'm also interested in {list}.",
+      extrasOnly: "Hi RichProff, I'm interested in {extras} for MTH101/MTH102. Can you tell me more?",
+      bothCourses: "both MTH101 and MTH102",
+      earlyBirdLabel: "Early Bird",
+      normalLabel: "normal",
+    },
+  },
+
+  afterClass: {
+    eyebrow: "And after?",
+    h2: ["Support that doesn't stop", "when the class ends."],
+    text: tt(
+      "A tutorial shouldn't disappear the moment you leave the room. ‖ Here's what continues between classes.",
+    ),
+    items: {
+      placeholder: true,
+      list: [
+        {
+          title: "Questions between classes",
+          body: "Stuck on a question at night? Send it, and get pointed in the right direction.",
+        },
+        {
+          title: "Revision before exams",
+          body: "Focused revision sessions just before the exam, on the topics that come up most.",
+        },
+        {
+          title: "Ready for next semester",
+          body: "Students who do well can continue into the next set of courses.",
+        },
       ],
     },
   },
 
-  bigType: {
-    lines: ["MORE", "THAN", "JUST", "CLASSES"],
-    paragraph:
-      "Structured lessons, real past questions, and a tutor who actually answers when you're stuck. Everything you need to walk into the exam hall confident.",
-    cta: "Book a free consult",
+  why: {
+    eyebrow: "Why RichProff",
+    h2: ["Clear. Patient.", "Built around the exam."],
+    cards: [
+      {
+        icon: "why",
+        title: "Explains the why",
+        body: "Every formula comes with the reason it works, so you can use it on questions you haven't seen.",
+      },
+      {
+        icon: "exam",
+        title: "Knows the exam",
+        body: "Lessons follow how MTH101 and MTH102 are actually examined, not just the textbook order.",
+      },
+      {
+        icon: "hand",
+        title: "No question is too basic",
+        body: "Nobody gets made to feel slow. If you didn't get it, we go again.",
+      },
+    ] as const,
+    words: {
+      placeholder: true,
+      list: [
+        "Patient",
+        "Clear",
+        "Exam-focused",
+        "Friendly",
+        "Structured",
+        "Encouraging",
+        "Practical",
+        "Straight-talking",
+      ],
+    },
   },
 
-  process: {
-    eyebrow: "How it works",
-    h2: { muted: "Simple from day one.", main: "Four steps." } as TwoTone,
-    steps: [
-      { num: "01.", title: "Register", body: "Lock in your seat. Early Bird closes 25 December 2026." },
+  reviews: {
+    eyebrow: "Student reviews",
+    h2: ["What past students", "say about the classes."],
+    score: { placeholder: true, value: "4.9", count: "from 40 student reviews" },
+    items: [
       {
-        num: "02.",
-        title: "Diagnose",
-        body: "We find your weak spots in the first week, so nothing slips through.",
+        placeholder: true,
+        quote: "I went from dreading MTH102 to actually enjoying calculus. Everything finally made sense.",
+        name: "T. A.",
+        meta: "Oct 2026 · MTH102",
       },
-      { num: "03.", title: "Learn", body: "Live classes that explain the why, not just the formula." },
       {
-        num: "04.",
-        title: "Practise",
-        body: "Past questions and timed practice until the exam feels familiar.",
+        placeholder: true,
+        quote: "He doesn't just teach the topic, he teaches how the exam asks it. That changed everything for me.",
+        name: "F. O.",
+        meta: "Sep 2026 · MTH101",
       },
+      {
+        placeholder: true,
+        quote: "Patient, clear and funny. I never felt silly asking a question.",
+        name: "D. E.",
+        meta: "Aug 2026 · MTH101",
+      },
+      {
+        placeholder: true,
+        quote: "The past-question drills were the reason I wasn't scared on exam day.",
+        name: "S. K.",
+        meta: "Oct 2026 · MTH102",
+      },
+      {
+        placeholder: true,
+        quote: "Best decision of my first semester.",
+        name: "B. I.",
+        meta: "Jul 2026 · MTH101",
+      },
+    ] as Review[],
+    disclaimer: {
+      placeholder: true,
+      text: "Reviews come from past School of MTH students and are shared with their permission.",
+    },
+  },
+
+  tutor: {
+    eyebrow: "Your tutor",
+    name: "RichProff",
+    role: "Founder and tutor, School of MTH",
+    quote: { placeholder: true, text: "“If you can follow a story, you can follow calculus.”" },
+    bio: {
+      placeholder: true,
+      ...tt(
+        "RichProff teaches first-year mathematics at School of MTH, focusing on the courses that trip students up most: MTH101 and MTH102. ‖ His classes break each topic down step by step, then practise it the way it shows up in the exam.",
+      ),
+    },
+    link: "Message RichProff",
+    stats: [
+      { placeholder: true, value: 500, suffix: "+", label: "Students taught" },
+      { placeholder: true, value: 20, suffix: "+", label: "Classes run" },
+      { placeholder: true, value: 3, suffix: "", label: "Years teaching" },
+    ] as Stat[],
+    photo: {
+      ...(assets.tutor.placeholder ? { placeholder: true as const } : {}),
+      src: "/photos/tutor",
+      alt: "RichProff, founder and tutor of School of MTH",
+    },
+  },
+
+  pastClasses: {
+    eyebrow: "Past classes",
+    h2: ["Full rooms.", "Real progress."],
+    line: "A few of the classes and sessions School of MTH has run.",
+    featured: [
+      { placeholder: true, title: "Marathon tutorial", chips: ["2 days", "Lecture theatre"] },
+      { placeholder: true, title: "Exam revision weekend", chips: ["MTH101", "Past questions"] },
     ],
+    moreLabel: "More classes",
+    moreMeta: { placeholder: true, text: "6 classes · swipe" },
+    more: {
+      placeholder: true,
+      list: [
+        { title: "Vectors", chip: "MTH101" },
+        { title: "Coordinate geometry", chip: "MTH101" },
+        { title: "Limits", chip: "MTH102" },
+        { title: "Differentiation", chip: "MTH102" },
+        { title: "Trig identities", chip: "MTH101" },
+        { title: "Integration", chip: "MTH102" },
+      ],
+    },
+    /** Which class photos exist (written by scripts/photos.mjs). Index 0–1 = featured. */
+    photos: assets.classes,
+    photoComingSoon: "Photo coming soon",
   },
 
-  pricing: {
-    eyebrow: "Pricing",
-    h2: { muted: "Pick your package.", main: "Both courses included." } as TwoTone,
+  packages: {
+    eyebrow: "Packages",
+    h2: ["Three ways", "to get started."],
+    free: {
+      placeholder: true,
+      eyebrow: "For starters",
+      title: "Free chat",
+      body: "Not sure where you stand? Message RichProff, tell him what's worrying you, and get an honest answer.",
+      cta: "Start a chat",
+    },
     earlyBird: {
+      eyebrow: "Best value",
+      title: "Early Bird",
+      body: "Both courses. That's ₦7,500 per course.",
       chip: "25% OFF",
-      name: "Early Bird",
-      price: "₦15,000",
-      perCourse: "₦7,500 per course",
-      was: "₦20,000",
-      cta: "Enroll now",
-      countdownPrefix: "Ends in",
-      discount: "25%",
+      cta: "Claim Early Bird",
+      ended: "Early Bird has ended",
     },
     normal: {
-      name: "Normal",
-      price: "₦20,000",
-      perCourse: "₦10,000 per course",
-      cta: "Enroll now",
+      eyebrow: "Standard",
+      title: "Normal",
+      body: "Both courses. That's ₦10,000 per course.",
+      cta: "Register",
     },
     footnote: "Classes begin 22 January 2027",
   },
 
   promo: {
     eyebrow: "Share it",
-    h2: { muted: "Know someone in 100 level?", main: "Send them this." } as TwoTone,
-    intro: "Tap any screen to download it for your WhatsApp status or Instagram story.",
+    h2: ["Know someone in 100 level?", "Send them this."],
+    line: "Download any screen for your WhatsApp status or Instagram story.",
+    download: "Download",
+    footer: PHONE,
     panels: [
       {
-        caption: ["Struggling with ", { blue: "MTH101" }, " or ", { blue: "MTH102" }, "?"],
-        small: "There's still time.",
+        eyebrow: "2026/2027 session",
+        headline: [["Struggling with"], [{ blue: "MTH101" }, " or"], [{ blue: "MTH102" }, "?"]],
+        pill: "There's still time",
         alt: "Promo screen: Struggling with MTH101 or MTH102? There's still time.",
       },
       {
-        caption: [{ blue: "25% off." }, " Both courses."],
-        small: "Early Bird ends 25 Dec 2026",
-        alt: "Promo screen: 25% off. Both courses. ₦15,000, was ₦20,000. Early Bird ends 25 Dec 2026.",
+        eyebrow: "Early Bird",
+        headline: [[{ blue: "25% off." }], ["Both courses."]],
+        pill: "Ends 25 Dec 2026",
+        alt: "Promo screen: 25% off both courses. ₦15,000, was ₦20,000. Ends 25 Dec 2026.",
       },
       {
-        caption: ["Algebra. Trig. ", { blue: "Calculus." }],
-        small: "Taught by RichProff",
+        eyebrow: "What you'll learn",
+        headline: [["Algebra."], ["Trig."], [{ blue: "Calculus." }]],
+        pill: "Taught by RichProff",
         alt: "Promo screen: Algebra. Trig. Calculus. Taught by RichProff.",
       },
       {
-        caption: ["Classes start ", { blue: "22 Jan 2027." }],
-        small: "WhatsApp 0811 580 6175",
-        alt: "Promo screen: Classes start 22 Jan 2027. Enroll now. WhatsApp 0811 580 6175.",
+        eyebrow: "Classes start",
+        headline: [[{ blue: "22 January" }], ["2027."]],
+        pill: "Talk to RichProff",
+        alt: "Promo screen: Classes start 22 January 2027. Talk to RichProff.",
       },
-    ] as { caption: (string | { blue: string })[]; small: string; alt: string }[],
-    footer: `Enquiries · ${PHONE}`,
-    download: "Download",
+    ] as {
+      eyebrow: string;
+      headline: (string | { blue: string })[][];
+      pill: string;
+      alt: string;
+    }[],
+    topics: {
+      placeholder: true,
+      list: ["Indices", "Logarithms", "Trig identities", "Limits", "Differentiation", "Integration"],
+    },
   },
 
   faq: {
-    h2: "Still got questions?",
-    line: "Can't find your answer? Message RichProff directly.",
-    cta: "Message on WhatsApp",
+    eyebrow: "FAQ",
+    h2: ["Questions,", "answered."],
+    line: "Something else on your mind? Just ask.",
+    pill: "Ask on WhatsApp",
     items: [
       {
-        placeholder: true,
-        question: "Can I take only one course?",
-        answer: "PLACEHOLDER: confirm whether single-course registration is allowed and its price.",
+        question: "How much does it cost?",
+        answer:
+          "₦15,000 for both courses if you register by 25 December 2026 (Early Bird). After that, ₦20,000 for both courses.",
       },
       {
-        question: "What if I register after 25 December?",
-        answer: "You'll pay the normal price of ₦20,000 for both courses. Everything else is the same.",
+        placeholder: true,
+        question: "Can I take just one course?",
+        answer: "Yes. It's ₦7,500 per course on Early Bird, or ₦10,000 per course after.",
       },
+      { question: "When do classes start?", answer: "22 January 2027." },
       {
         placeholder: true,
         question: "Where are classes held?",
-        answer: "PLACEHOLDER: venue / online / hybrid.",
+        answer: "In Ibadan. RichProff will confirm the venue, and whether there's an online option, when you register.",
       },
       {
         placeholder: true,
         question: "What if I miss a class?",
-        answer: "PLACEHOLDER: recording or catch-up policy.",
+        answer: "Message RichProff and he'll tell you how to catch up on what you missed.",
       },
-      { placeholder: true, question: "How do I pay?", answer: "PLACEHOLDER: payment method." },
+      {
+        placeholder: true,
+        question: "How do I pay?",
+        answer: "Message RichProff on WhatsApp to register and he'll send you the payment details.",
+      },
       {
         placeholder: true,
         question: "Who teaches the classes?",
-        answer: "RichProff teaches every class himself.",
+        answer: "RichProff teaches the classes himself.",
       },
-      { question: "When do classes start?", answer: "22 January 2027." },
     ] as FaqItem[],
   },
 
-  closing: {
-    h2: { muted: "Don't start the semester", main: "behind." } as TwoTone,
-    sub: "Early Bird pricing ends 25 December 2026.",
-    cta: "Enroll now",
-    line: `Enquiries · ${PHONE}`,
+  contactSection: {
+    eyebrow: "Contact",
+    h2: ["Let's talk about", "your maths."],
+    text: tt(
+      "No pressure and no sales pitch. ‖ Tell RichProff which course worries you most, and he'll tell you honestly how he can help.",
+    ),
+    cta: "Talk to RichProff",
+    personLine: "You talk straight to me.",
   },
 
   footer: {
-    tagline: "School of MTH — mathematics tutorials by RichProff",
+    tagline: "School of MTH — first-year maths with RichProff",
     links: [
-      { label: "Courses", href: "#courses" },
-      { label: "Track record", href: "#track-record" },
-      { label: "Pricing", href: "#pricing" },
+      { label: "How it works", href: "#how-it-works" },
+      { label: "Packages", href: "#packages" },
+      { label: "Reviews", href: "#reviews" },
       { label: "FAQ", href: "#faq" },
       { label: "WhatsApp", href: WHATSAPP },
     ],
     copyright: "© 2027 School of MTH",
   },
 
-  /**
-   * Which processed images are still generated fallbacks. Written by
-   * `npm run assets` (scripts/*.mjs) — don't edit by hand.
-   */
-  assets: generated as {
-    portrait: Placeholder & { note: string };
-    avatar: Placeholder & { note: string };
-    wins: (Placeholder & { note: string })[];
-  },
+  /** Which processed images are still fallbacks. Written by scripts/photos.mjs. */
+  assets,
 } as const;
-
-// Card images follow whatever the asset pipeline produced.
-site.wins.cards.forEach((card, i) => {
-  if (!site.assets.wins[i]?.placeholder) {
-    delete card.imagePlaceholder;
-    card.imageAlt = `${card.headline} — ${card.chips.join(", ")}`;
-  }
-});
 
 export type Site = typeof site;

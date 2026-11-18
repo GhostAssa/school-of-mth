@@ -1,24 +1,16 @@
 {
-  "portrait": {
+  "tutor": {
     "placeholder": true,
-    "note": "assets-input/portrait.jpg missing — generated placeholder bust"
+    "note": "assets-input/tutor.jpg missing: RP placeholder"
   },
-  "avatar": {
-    "placeholder": true,
-    "note": "assets-input/avatar.jpg missing — RP monogram"
-  },
-  "wins": [
-    {
-      "placeholder": true,
-      "note": "assets-input/win-1.jpg missing — generated card"
-    },
-    {
-      "placeholder": true,
-      "note": "assets-input/win-2.jpg missing — generated card"
-    },
-    {
-      "placeholder": true,
-      "note": "assets-input/win-3.jpg missing — generated card"
-    }
+  "classes": [
+    { "placeholder": true, "note": "assets-input/class-1.jpg missing" },
+    { "placeholder": true, "note": "assets-input/class-2.jpg missing" },
+    { "placeholder": true, "note": "assets-input/class-3.jpg missing" },
+    { "placeholder": true, "note": "assets-input/class-4.jpg missing" },
+    { "placeholder": true, "note": "assets-input/class-5.jpg missing" },
+    { "placeholder": true, "note": "assets-input/class-6.jpg missing" },
+    { "placeholder": true, "note": "assets-input/class-7.jpg missing" },
+    { "placeholder": true, "note": "assets-input/class-8.jpg missing" }
   ]
 }
