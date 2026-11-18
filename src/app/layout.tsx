@@ -1,21 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { JetBrains_Mono, Poppins } from "next/font/google";
 import { site } from "@/content/site";
+import { pausedBootScript } from "@/lib/animationsPaused";
 import "@/styles/globals.css";
 
-const spaceGrotesk = Space_Grotesk({
+const poppins = Poppins({
+  // latin-ext carries the ₦ sign.
   subsets: ["latin", "latin-ext"],
-  weight: ["600", "700"],
-  variable: "--font-space-grotesk",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-poppins",
   display: "swap",
-});
-const inter = Inter({
-  subsets: ["latin"],
-  // ₦ falls back to the system font in body copy; display prices use Space Grotesk (latin-ext has ₦).
-  // "optional": body copy is the LCP element, so it never re-paints late on a font swap.
-  weight: ["400", "500", "600"],
-  variable: "--font-inter",
-  display: "optional",
 });
 const jetbrains = JetBrains_Mono({
   subsets: ["latin"],
@@ -45,14 +39,21 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#05070D",
+  themeColor: "#FFFFFF",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrains.variable}`}>
+    // data-paused is set by the boot script before React hydrates.
+    <html lang="en" className={`${poppins.variable} ${jetbrains.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: pausedBootScript }} />
+        <noscript>
+          <style>{`[data-reveal]{opacity:1!important;transform:none!important}.stagger-line{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
+      </head>
       <body>{children}</body>
     </html>
   );

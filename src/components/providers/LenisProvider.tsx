@@ -2,15 +2,15 @@
 
 import Lenis from "lenis";
 import { useEffect } from "react";
-import { useReducedMotionResolved } from "@/lib/useReducedMotion";
+import { useAnimationsPausedResolved } from "@/lib/animationsPaused";
 
-/** Lenis smooth scroll at lerp 0.1; off for reduced motion. Anchor links scroll smoothly too. */
+/** Lenis smooth scroll at lerp 0.1. Off while animations are paused (incl. reduced motion). */
 export function LenisProvider() {
-  const reduced = useReducedMotionResolved();
+  const paused = useAnimationsPausedResolved();
 
   useEffect(() => {
-    if (reduced !== false) return;
-    const lenis = new Lenis({ lerp: 0.1, anchors: { offset: -96 } });
+    if (paused !== false) return;
+    const lenis = new Lenis({ lerp: 0.1, anchors: { offset: -88 } });
     let raf = 0;
     const loop = (time: number) => {
       lenis.raf(time);
@@ -21,7 +21,7 @@ export function LenisProvider() {
       cancelAnimationFrame(raf);
       lenis.destroy();
     };
-  }, [reduced]);
+  }, [paused]);
 
   return null;
 }

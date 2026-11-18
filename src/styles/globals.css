@@ -2,25 +2,21 @@
 
 /* ───────────────────────── Design tokens (DESIGN.md §1) ───────────────────────── */
 :root {
-  --ink: #05070d;
-  --ink-2: #0b1020;
-  --ink-3: #121a33;
-  --line: rgba(255, 255, 255, 0.08);
-  --line-light: rgba(10, 10, 10, 0.08);
-  --blue: #2f7bff;
-  --blue-bright: #5c9bff;
-  --blue-soft: #a9c8ff;
-  --paper: #f4f6fb;
-  --paper-2: #e6ebf5;
   --white: #ffffff;
-  --grey: #8a94ad;
-  --grey-dark: #4a5470;
-  --black: #0a0a0a;
+  --panel: #f4f5f7;
+  --panel-2: #e9ecf1;
+  --line: #e3e6ec;
+  --ink: #0e0f12;
+  --grey: #5f6675;
+  --grey-light: #9aa3b5;
+  --blue: #1f5fe0;
+  --blue-bright: #2f7bff;
+  --sky: #7fb8ff;
+  --navy: #0a1f5c;
+  --night: #070b18;
+  --ice: #eaf2ff;
 
-  --glow: 0 0 40px rgba(47, 123, 255, 0.35);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --grid-line: rgba(47, 123, 255, 0.06);
-
   --sans-fallback: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono-fallback: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
@@ -28,23 +24,21 @@
 /* Only token colours exist: Tailwind's default palette is removed. */
 @theme {
   --color-*: initial;
-  --color-ink: #05070d;
-  --color-ink-2: #0b1020;
-  --color-ink-3: #121a33;
-  --color-line: rgba(255, 255, 255, 0.08);
-  --color-line-light: rgba(10, 10, 10, 0.08);
-  --color-blue: #2f7bff;
-  --color-blue-bright: #5c9bff;
-  --color-blue-soft: #a9c8ff;
-  --color-paper: #f4f6fb;
-  --color-paper-2: #e6ebf5;
   --color-white: #ffffff;
-  --color-grey: #8a94ad;
-  --color-grey-dark: #4a5470;
-  --color-black: #0a0a0a;
+  --color-panel: #f4f5f7;
+  --color-panel-2: #e9ecf1;
+  --color-line: #e3e6ec;
+  --color-ink: #0e0f12;
+  --color-grey: #5f6675;
+  --color-grey-light: #9aa3b5;
+  --color-blue: #1f5fe0;
+  --color-blue-bright: #2f7bff;
+  --color-sky: #7fb8ff;
+  --color-navy: #0a1f5c;
+  --color-night: #070b18;
+  --color-ice: #eaf2ff;
 
-  --font-display: var(--font-space-grotesk), var(--sans-fallback);
-  --font-sans: var(--font-inter), var(--sans-fallback);
+  --font-sans: var(--font-poppins), var(--sans-fallback);
   --font-mono: var(--font-jetbrains), var(--mono-fallback);
 
   --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
@@ -53,16 +47,14 @@
   --breakpoint-md: 768px;
   --breakpoint-lg: 1024px;
   --breakpoint-xl: 1280px;
-  --breakpoint-2xl: 1536px;
 }
 
 /* ───────────────────────── Base ───────────────────────── */
-/* In @layer base so Tailwind utilities (layered) always win over these defaults. */
 @layer base {
   html {
-    background: var(--ink);
+    background: var(--white);
     -webkit-text-size-adjust: 100%;
-    scroll-padding-top: 120px;
+    scroll-padding-top: 96px;
   }
   html.lenis,
   html.lenis body {
@@ -72,320 +64,438 @@
     scroll-behavior: auto !important;
   }
   body {
-    background: var(--paper);
-    color: var(--black);
+    background: var(--white);
+    color: var(--ink);
     font-family: var(--font-sans);
-    font-size: 15px;
-    line-height: 1.6;
+    font-size: 16px;
+    line-height: 1.65;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: clip;
   }
   @media (min-width: 768px) {
     body {
-      font-size: 16px;
+      font-size: 17px;
     }
   }
   ::selection {
-    background: var(--blue);
+    background: var(--sky);
     color: var(--ink);
   }
   :focus-visible {
     outline: 2px solid var(--blue);
-    outline-offset: 3px;
+    outline-offset: 2px;
+    border-radius: 4px;
   }
-  a {
-    color: inherit;
-    text-decoration: none;
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
   }
 }
 
-/* ───────────────────────── Type scale (DESIGN.md §1 Type) ───────────────────────── */
-@utility display-xl {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(46px, 7.2vw, 104px);
-  letter-spacing: -0.035em;
-  line-height: 0.95;
+/* ───────────────────────── Type scale (DESIGN.md §1) ───────────────────────── */
+@utility h1 {
+  font-size: 40px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+  @media (min-width: 768px) {
+    font-size: 58px;
+  }
+  @media (min-width: 1024px) {
+    font-size: 76px;
+  }
 }
-@utility display-l {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(34px, 4.45vw, 64px);
-  letter-spacing: -0.03em;
-  line-height: 1;
-}
-@utility display-break {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(64px, 12.5vw, 180px);
-  letter-spacing: -0.04em;
-  line-height: 0.88;
+@utility h2 {
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  @media (min-width: 768px) {
+    font-size: 42px;
+  }
+  @media (min-width: 1024px) {
+    font-size: 52px;
+  }
 }
 @utility h3 {
-  font-family: var(--font-display);
-  font-weight: 600;
   font-size: 20px;
+  font-weight: 600;
   letter-spacing: -0.01em;
-  line-height: 1.2;
+  line-height: 1.25;
   @media (min-width: 768px) {
     font-size: 24px;
   }
 }
-@utility body-l {
-  font-size: 17px;
-  line-height: 1.55;
+@utility tagline {
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1.35;
+  text-transform: uppercase;
   @media (min-width: 768px) {
-    font-size: 19px;
+    font-size: 24px;
   }
 }
-@utility label {
-  font-family: var(--font-mono);
-  font-weight: 500;
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+@utility lead {
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   line-height: 1.4;
   @media (min-width: 768px) {
-    font-size: 12px;
+    font-size: 28px;
   }
 }
-@utility step-num {
-  font-family: var(--font-mono);
-  font-weight: 500;
-  font-size: 14px;
-  letter-spacing: 0.04em;
+@utility eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
   line-height: 1;
+  text-transform: uppercase;
+}
+@utility btn-label {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+@utility meta {
+  font-size: 13px;
+  line-height: 1.5;
+}
+@utility score {
+  font-size: 80px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  @media (min-width: 768px) {
+    font-size: 112px;
+  }
 }
 @utility stat {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(48px, 5vw, 72px);
+  font-size: 44px;
+  font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1;
+  @media (min-width: 768px) {
+    font-size: 64px;
+  }
 }
 
-/* ───────────────────────── Layout helpers ───────────────────────── */
+/* ───────────────────────── Layout ───────────────────────── */
 @utility container-x {
   width: 100%;
-  max-width: 1280px;
+  max-width: 1248px; /* 1200 + 2 × 24 */
   margin-inline: auto;
-  padding-inline: 16px;
-  @media (min-width: 768px) {
-    padding-inline: 32px;
-  }
+  padding-inline: 24px;
 }
 @utility section-y {
-  padding-block: 96px;
+  padding-block: 88px;
   @media (min-width: 1024px) {
-    padding-block: 160px;
+    padding-block: 144px;
   }
 }
-/* Below-the-fold sections: skip style/layout/paint until they approach the viewport. */
+@utility measure {
+  max-width: 680px;
+}
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
 @utility cv-auto {
   content-visibility: auto;
-  contain-intrinsic-size: auto 1000px;
-}
-@utility sr-only-text {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
+  contain-intrinsic-size: auto 900px;
 }
 
-/* ───────────────────────── Textures (IMAGERY.md §6) ───────────────────────── */
-@utility grid-paper {
-  background-image:
-    linear-gradient(var(--grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: 32px 32px;
-}
-.noise-overlay {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 100;
-  background-image: url("/brand/noise.png");
-  background-size: 128px 128px;
-  opacity: 0.02;
-}
-
-/* ───────────────────────── Effects ───────────────────────── */
-/* Nav CTA: an inner sheen sweeps left → right every 4s */
-.sheen {
+/* ───────────────────────── Pastel washes (DESIGN.md §1) ─────────────────────────
+   A radial --ice / --sky 25% wash bleeding in from one corner, ≤ 40% of the section. */
+.wash {
   position: relative;
-  overflow: hidden;
   isolation: isolate;
+  overflow: clip;
 }
-.sheen::after {
+.wash::before {
   content: "";
   position: absolute;
-  inset: 0;
   z-index: -1;
-  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%);
-  transform: translateX(-120%);
-  animation: sheen 4s var(--ease) infinite;
-}
-@keyframes sheen {
-  0%,
-  60% {
-    transform: translateX(-120%);
-  }
-  100% {
-    transform: translateX(120%);
-  }
-}
-
-/* Live status dot */
-.pulse-dot {
-  position: relative;
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
-  background: var(--blue);
-  box-shadow: var(--glow);
-}
-.pulse-dot::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: var(--blue);
-  animation: pulse 1.8s var(--ease) infinite;
-}
-@keyframes pulse {
-  from {
-    transform: scale(1);
-    opacity: 0.7;
-  }
-  to {
-    transform: scale(3);
-    opacity: 0;
-  }
-}
-
-/* Courses primary cards: grid paper drifts on hover */
-.grid-drift {
-  background-image:
-    linear-gradient(rgba(47, 123, 255, 0.14) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(47, 123, 255, 0.14) 1px, transparent 1px);
-  background-size: 32px 32px;
-  opacity: 0;
-  transition: opacity 0.6s var(--ease);
-}
-.group:hover .grid-drift,
-.group:focus-within .grid-drift {
-  opacity: 1;
-  animation: grid-drift 6s linear infinite;
-}
-@keyframes grid-drift {
-  to {
-    background-position: 32px 32px;
-  }
-}
-
-/* Accolades marquee */
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee 40s linear infinite;
-}
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-/* Big type glitch: RGB split via clip-path slices (DESIGN.md §3.7) */
-.glitch-layer {
-  position: absolute;
-  inset: 0;
   pointer-events: none;
+  width: min(64%, 780px);
+  aspect-ratio: 1.15;
+  background:
+    radial-gradient(closest-side, rgb(127 184 255 / 0.25), transparent 62%),
+    radial-gradient(closest-side, var(--ice), transparent);
+}
+.wash-tr::before {
+  top: 0;
+  right: 0;
+  translate: 34% -38%;
+}
+.wash-tl::before {
+  top: 0;
+  left: 0;
+  translate: -34% -38%;
+}
+.wash-bl::before {
+  bottom: 0;
+  left: 0;
+  translate: -34% 38%;
+}
+.wash-br::before {
+  bottom: 0;
+  right: 0;
+  translate: 34% 38%;
+}
+
+/* Dark provocation section: --navy glow from the bottom-right. */
+.night-glow {
+  background:
+    radial-gradient(60% 70% at 100% 100%, rgb(10 31 92 / 0.9), transparent 70%),
+    var(--night);
+}
+
+/* ───────────────────────── Staggered headlines (DESIGN.md §1, §4) ─────────────────────────
+   Each line is nudged by --o (em). Mobile uses half. The line fades up 20px; the x-offset
+   (the `translate` property) settles last so the stagger feels deliberate. */
+.stagger-line {
+  display: block;
+  --x: calc(var(--o, 0) * 0.5em);
+  translate: var(--x) 0;
+}
+@media (min-width: 768px) {
+  .stagger-line {
+    --x: calc(var(--o, 0) * 1em);
+  }
+}
+.stagger[data-armed] .stagger-line {
   opacity: 0;
+  transform: translateY(20px);
+  translate: 0 0;
+  transition:
+    opacity 700ms var(--ease),
+    transform 700ms var(--ease),
+    translate 900ms var(--ease);
+  transition-delay: calc(var(--i, 0) * 90ms);
 }
-.is-glitching .glitch-layer {
-  animation: glitch-a 250ms steps(1) 1;
+.stagger[data-armed][data-in] .stagger-line {
+  opacity: 1;
+  transform: none;
+  translate: var(--x) 0;
 }
-.is-glitching .glitch-layer.glitch-b {
-  animation-name: glitch-b;
-}
-@keyframes glitch-a {
-  0% {
-    opacity: 1;
-    transform: translateX(-4px);
-    clip-path: inset(10% 0 62% 0);
-  }
-  25% {
-    opacity: 1;
-    transform: translateX(4px);
-    clip-path: inset(55% 0 20% 0);
+
+/* ───────────────────────── Three-bar equaliser (DESIGN.md §2) ───────────────────────── */
+@keyframes eq {
+  0%,
+  100% {
+    transform: scaleY(1);
   }
   50% {
-    opacity: 1;
-    transform: translateX(-3px);
-    clip-path: inset(30% 0 45% 0);
-  }
-  75% {
-    opacity: 1;
-    transform: translateX(2px);
-    clip-path: inset(75% 0 5% 0);
-  }
-  100% {
-    opacity: 0;
-    transform: none;
+    transform: scaleY(0.6);
   }
 }
-@keyframes glitch-b {
-  0% {
-    opacity: 1;
-    transform: translateX(4px);
-    clip-path: inset(60% 0 15% 0);
+.eq > rect {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: eq 1.4s ease-in-out infinite;
+}
+.eq > rect:nth-child(2) {
+  animation-delay: -0.45s;
+}
+.eq > rect:nth-child(3) {
+  animation-delay: -0.9s;
+}
+
+/* ───────────────────────── Pill buttons with offset shadow (DESIGN.md §2) ───────────────────────── */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition:
+    transform 200ms var(--ease),
+    box-shadow 200ms var(--ease);
+  box-shadow: 4px 4px 0 var(--pill-shadow);
+}
+.pill:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--pill-shadow);
+}
+.pill:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 var(--pill-shadow);
+}
+.pill-outline {
+  --pill-shadow: var(--sky);
+  height: 48px;
+  padding-inline: 22px;
+  background: var(--white);
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+}
+.pill-solid {
+  --pill-shadow: var(--navy);
+  height: 56px;
+  padding-inline: 28px;
+  background: var(--blue);
+  color: var(--white);
+}
+.pill[aria-disabled="true"] {
+  opacity: 0.45;
+  pointer-events: none;
+  box-shadow: none;
+}
+
+/* Arrow link: the long arrow slides 4px right on hover. */
+.arrow-link .arrow {
+  display: inline-block;
+  transition: transform 250ms var(--ease);
+}
+.arrow-link:hover .arrow,
+.arrow-link:focus-visible .arrow {
+  transform: translateX(4px);
+}
+
+/* ───────────────────────── Provocation scroll fill (DESIGN.md §3.4) ───────────────────────── */
+.fill-text {
+  background-image: linear-gradient(90deg, var(--sky) 50%, var(--grey-light) 50%);
+  background-size: 200% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+@supports (animation-timeline: view()) {
+  @keyframes fill-text {
+    to {
+      background-position: 0 0;
+    }
   }
-  25% {
-    opacity: 1;
-    transform: translateX(-4px);
-    clip-path: inset(5% 0 70% 0);
-  }
-  50% {
-    opacity: 1;
-    transform: translateX(3px);
-    clip-path: inset(40% 0 35% 0);
-  }
-  75% {
-    opacity: 1;
-    transform: translateX(-2px);
-    clip-path: inset(15% 0 60% 0);
-  }
-  100% {
-    opacity: 0;
-    transform: none;
+  .fill-text[data-css] {
+    animation: fill-text linear both;
+    animation-timeline: view();
+    animation-range: entry 30% cover 55%;
   }
 }
 
-/* Hide scrollbars on swipe carousels */
-.no-scrollbar {
-  scrollbar-width: none;
+/* ───────────────────────── Hero line art (IMAGERY.md §2) ───────────────────────── */
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
 }
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
+@keyframes redraw {
+  0% {
+    stroke-dashoffset: 1;
+  }
+  45%,
+  85% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -1;
+  }
+}
+@keyframes swing {
+  0%,
+  100% {
+    rotate: -3deg;
+  }
+  50% {
+    rotate: 3deg;
+  }
+}
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes bob {
+  0%,
+  100% {
+    translate: 0 -4px;
+  }
+  50% {
+    translate: 0 4px;
+  }
+}
+.art {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  stroke-width: 3.2;
+}
+@media (min-width: 768px) {
+  .art {
+    stroke-width: 2.1;
+  }
+}
+@media (min-width: 1280px) {
+  .art {
+    stroke-width: 1.6;
+  }
+}
+.art .d {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 1.1s var(--ease) both;
+  animation-delay: var(--d, 0s);
+}
+.art .sine {
+  animation:
+    draw 1.1s var(--ease) both,
+    redraw 6s ease-in-out 2.4s infinite;
+  animation-delay: var(--d, 0s), 2.6s;
+}
+.art .swing {
+  transform-box: view-box;
+  animation: swing 5s ease-in-out infinite;
+}
+.art .spin {
+  transform-box: view-box;
+  animation: spin 60s linear infinite;
+}
+.art .bob {
+  animation: bob 4s ease-in-out infinite;
+  animation-delay: var(--b, 0s);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-  .marquee-track {
-    animation: none;
-    flex-wrap: wrap;
-    width: auto;
-  }
+/* ───────────────────────── Paused animations (CLAUDE.md §5) ─────────────────────────
+   `data-paused` on <html> is set before first paint (layout.tsx) and by the toggle.
+   Everything renders in its final state. */
+html[data-paused] .eq > rect,
+html[data-paused] .art *,
+html[data-paused] .art {
+  animation: none !important;
+}
+html[data-paused] .art .d {
+  stroke-dashoffset: 0;
+}
+html[data-paused] .stagger-line {
+  opacity: 1 !important;
+  transform: none !important;
+  translate: var(--x) 0 !important;
+  transition: none !important;
+}
+html[data-paused] [data-reveal] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+html[data-paused] .fill-text {
+  animation: none !important;
+  background-position: 0 0 !important;
+}
+html[data-paused] .pill,
+html[data-paused] .arrow-link .arrow {
+  transition: none;
 }

@@ -1,17 +1,22 @@
 "use client";
 
-import { LazyMotion, domAnimation } from "framer-motion";
+import { LazyMotion, MotionConfig } from "framer-motion";
 import type { ReactNode } from "react";
+import { useAnimationsPaused } from "@/lib/animationsPaused";
+
+// domMax (layout + shared layoutId animations for the step card and builder tiles)
+// is loaded after hydration, so it never sits in the critical JS.
+const loadFeatures = () => import("@/lib/motionFeatures").then((mod) => mod.default);
 
 /**
- * Lightweight framer-motion: components use `m.*` and only the `domAnimation`
- * feature set (animate, variants, exit, in-view, gestures) is bundled.
- * `strict` throws in dev if a full `motion.*` component sneaks back in.
+ * Lightweight framer-motion: components use `m.*`. When animations are paused,
+ * transform and layout animations snap to their final state (DESIGN.md §4).
  */
 export function MotionProvider({ children }: { children: ReactNode }) {
+  const paused = useAnimationsPaused();
   return (
-    <LazyMotion features={domAnimation} strict>
-      {children}
+    <LazyMotion features={loadFeatures} strict>
+      <MotionConfig reducedMotion={paused ? "always" : "never"}>{children}</MotionConfig>
     </LazyMotion>
   );
 }
