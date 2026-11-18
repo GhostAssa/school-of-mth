@@ -1,122 +1,113 @@
-# IMAGERY.md — School of MTH
+# IMAGERY.md — School of MTH (v2)
 
-Every visual asset: what it is, where it comes from, and how to process it. Raw inputs go in `assets-input/`, and processed outputs go in `public/`. Write the processing as Node scripts in `scripts/` so they can be re-run whenever RichProff swaps in new photos (`npm run assets`).
+Every visual asset, where it comes from, and how to make or process it. **Nothing in this file is 3D, particle-based or dark-themed.** The visual language is thin line art, clean photography and the three-bar motif.
 
-## 0. Input conventions
+## 0. Inputs
 
-RichProff will drop files into `assets-input/` with these names. Any missing file triggers that asset's fallback.
+RichProff's raw files go in `assets-input/`. Any missing file triggers that asset's fallback (`CLAUDE.md §6`).
 
-| File | What it is |
+| File | Use |
 |---|---|
-| `portrait.jpg` | A photo of RichProff, chest-up, facing the camera or at a slight angle, plain background preferred, at least 1500px tall |
-| `avatar.jpg` | A small headshot for the CTA pill (can be the same photo; the script crops it) |
-| `win-1.jpg`, `win-2.jpg`, `win-3.jpg` | Photos for the Wins cards: students, class sessions, results, events |
-| `class-*.jpg` | Optional extra classroom/session photos |
-| `accolade-*.png` | Optional logos or certificates for the accolades strip |
+| `tutor.jpg` | Tutor section photo and contact person row. Waist-up or chest-up, natural light, plain or blurred background, at least 1600px tall. |
+| `class-1.jpg` … `class-8.jpg` | Past-classes cards (1 and 2 are the featured cards), plus the optional provocation background |
+| `review-*.jpg` | Optional reviewer photos. If missing, use initial avatars (preferred; it matches the reference). |
+
+Write `scripts/photos.mjs` (using `sharp`):
+- `tutor.jpg` → `public/photos/tutor.{avif,webp,jpg}` at 4:5, 1200×1500, `position: 'attention'`. Also export a 112px circle crop → `public/brand/avatar.png`.
+- `class-N.jpg` → 16:10 at 1600w (cards 1–2) and 4:3 at 800w (the rest), in AVIF, WebP and JPG.
+- **Colour treatment:** keep photos natural. Lift the shadows slightly and add a subtle cool white balance (`.modulate({ saturation: 0.95 }).tint({ r: 246, g: 249, b: 255 })` at low strength) so they sit well next to the blue. No duotone, no heavy filters.
+- Strip EXIF and keep each file under 220 kB.
 
 ---
 
 ## 1. Logo and mark
 
-Build both as hand-written SVG React components plus static `.svg` files in `public/brand/`.
+Keep the v1 mark and rebuild the wordmark for the new type.
 
-**Mark:** a radical sign `√` drawn as one continuous stroke that doubles as a check mark: a short downstroke, a long upstroke, then a horizontal overbar. Stroke only, round caps and joins, stroke width 12% of the mark's height. Colour `--blue`. It reads as both "maths" and "you got it right."
+**Mark:** a radical sign `√` drawn as one continuous stroke that doubles as a check mark: a short down-stroke, a long up-stroke, then a horizontal overbar. Round caps and joins, stroke width 12% of the height, in `--blue`.
+Geometry (viewBox 0 0 100 100): `M14 58 L30 80 L58 16 L90 16`.
 
-Reference geometry (viewBox 0 0 100 100): `M14 58 L30 80 L58 16 L90 16`.
+**Wordmark:** "School of" in Poppins 400, `--grey`, 0.55× the size, above "MTH" in Poppins 600, `--ink`. The mark sits to the left, as tall as both lines.
 
-**Wordmark:** `School of` in Inter 500, `--grey`, sitting above `MTH` in Space Grotesk 700, tight tracking, white on dark or black on light. The mark sits left of the two lines and is as tall as both together.
+**Files:** `logo.svg`, `mark.svg`, `favicon.svg` (the mark in `--blue` on white, with a 1px `--line` rounded square), `apple-touch-icon.png` (180), `icon-512.png`.
 
-**Variants:** `logo-dark.svg` (white wordmark), `logo-light.svg` (black wordmark), `mark.svg`, `favicon.svg` (the mark in blue on an `--ink` rounded square), `apple-touch-icon.png` (180px), `icon-512.png`.
-
-**OG image** (`og-image.png`, 1200×630): `--ink` background, the mark large on the left, and on the right "MTH101 & MTH102" in Space Grotesk 700 white, then "Early Bird ₦15,000 · ends 25 Dec 2026" in mono `--blue-soft`. Render it with `next/og` (`app/opengraph-image.tsx`).
-
----
-
-## 2. Hero particle portrait (the signature effect)
-
-**Goal:** RichProff's portrait made of thousands of particles. The figure looks solid in the centre and **disintegrates** at its right and top edges, with particles drifting away like dust, the way the head does on allerstudio.com. Particles are dark (`--ink`) where the figure is solid, shifting to `--blue` as they drift off. About 1 in 20 particles is a maths glyph instead of a dot.
-
-### 2.1 Preprocessing (`scripts/portrait.mjs`)
-
-1. Load `assets-input/portrait.jpg`.
-2. **Remove the background** with `@imgly/background-removal-node`. Output `public/portrait/cutout.png` with alpha.
-3. Convert to greyscale and boost contrast (`sharp`: `.greyscale().normalise().linear(1.2, -10)`).
-4. **Pseudo-depth map:** combine luminance with a radial falloff from the face centre. Gaussian-blur it (σ ≈ 8), then save `public/portrait/depth.png`. This gives the particles a believable 3D bulge without a depth model.
-5. **Sample points:** on a grid sized to hit the target particle count, keep pixels where alpha > 0.5. Store each point's `x, y` (normalised -1..1), `depth`, `luminance`, and `edgeDistance` (distance to the nearest transparent pixel, normalised). Write these as a compact `Float32Array` binary file, `public/portrait/points.bin`, with a small JSON header for the count.
-6. Also export `public/portrait/static.png`: a dithered blue-on-paper dot version, for reduced-motion mode and the final fallback.
-7. Crop and export `public/brand/avatar.png` (96px circle) from `avatar.jpg`, or from `portrait.jpg` if it's missing.
-
-### 2.2 Rendering (`ParticlePortrait.tsx`, r3f)
-
-- A single `THREE.Points` with a custom `ShaderMaterial`. Load `points.bin` into a `BufferGeometry` with attributes `aBase` (vec3: x, y, depth×0.35), `aLum`, `aEdge`, `aSeed`, `aGlyph` (0/1).
-- **Vertex shader:**
-  - Base position = `aBase`, plus a gentle idle wobble: `sin(uTime*0.6 + aSeed*6.28) * 0.004`.
-  - **Dissolve amount** per particle = `smoothstep(uDissolve - 0.25, uDissolve, aEdge * 0.6 + rightBias + topBias + noise)`, where `rightBias` grows toward +x and `topBias` toward +y. This makes the right shoulder and top of the head go first.
-  - Dissolved particles drift outward along a curl-noise direction, slightly up and to the right, scaled by the dissolve amount, up to about 0.6 units.
-  - **Cursor repel:** within radius 0.18 of `uMouse` (projected), push the particle away, eased by distance.
-  - Point size = `mix(1.6, 2.6, aLum) * uPixelRatio`, shrinking as it dissolves.
-- **Fragment shader:**
-  - Round soft dot (discard outside radius 0.5, soft edge).
-  - Colour = `mix(uInk, uBlue, dissolveAmount)`, with alpha fading out as dissolve approaches 1.
-  - Glyph particles: sample a small texture atlas of `π ∑ √ ∞ × ÷ ∫ Δ`, generated at runtime on a 2D canvas in JetBrains Mono. Pick the cell by `aSeed`. Glyph particles render 4× larger.
-- **Uniform drivers:**
-  - `uDissolve` idles around 0.35 with a slow breathing loop (0.3 ↔ 0.42 over 6s).
-  - On scroll, map hero scroll progress 0 → 1 to `uDissolve` 0.35 → 1.0, so the portrait fully blows away as the user leaves the hero.
-  - `uMouse` is lerped toward the cursor (factor 0.08).
-- Camera: orthographic, with a slight 3D parallax: tilt the points group ±4° following the cursor.
-- **Budgets:** about 18k points on desktop, about 6k on mobile, about 3k on low-end devices. DPR capped at 1.75.
-- Pause the render loop (`frameloop="demand"`) when off-screen or the tab is hidden.
-
-### 2.3 Fallbacks
-- No WebGL → `ParticlePortrait2D.tsx`: the same `points.bin` drawn on a canvas 2D with the same dissolve logic in JS, about 4k points.
-- No canvas, or reduced motion → `<Image src="/portrait/static.png">`.
-- No `portrait.jpg` → generate a placeholder bust: render a smooth head-and-shoulders silhouette (ellipse head, neck, rounded trapezoid shoulders) to an offscreen canvas in `scripts/portrait.mjs`, then run it through the same pipeline from step 3.
+**OG image** (`app/opengraph-image.tsx`, 1200×630): white background with a pastel wash from the bottom-right. Staggered two-line headline "MTH101 & MTH102 / made clear." in Poppins 600 `--ink`, the eyebrow "SCHOOL OF MTH · RICHPROFF" in `--blue`, the three-bar mark, and "Early Bird ₦15,000 · ends 25 Dec 2026" in `--grey`.
 
 ---
 
-## 3. Wins and portfolio images
+## 2. Hero line-art illustration (the signature visual)
 
-`scripts/wins.mjs`:
-- For each `win-*.jpg`, crop to 16:10 (attention-based, `sharp` `position: 'attention'`), resize to 1600px wide, and export AVIF + WebP + JPG.
-- Apply a subtle **blue duotone** treatment so all photos feel like one family: shadows `#05070D`, highlights `#A9C8FF`, blended at 35% over the original colour. (On hover the card fades the duotone off to show the true colour.)
-- If a `win-*.jpg` is missing, generate a placeholder card image: an `--ink-2` fill, a faint grid-paper pattern, a large maths glyph in `--blue` at 20% opacity, and the text "Photo coming soon" in mono. Mark it `placeholder: true`.
+This is our counterpart to the reference's pastel line drawing of the Munich skyline. **Draw it as original, hand-authored SVG.** Don't trace or reuse the reference artwork.
 
----
+**Concept:** a calm, wide panorama of a **university campus scene that turns into mathematics.** Left to right:
 
-## 4. Icons
+1. A few soft clouds (open loops), one with a tiny `π` hidden in its outline.
+2. A **coordinate grid** fading in from the left, with an **x/y axis** whose **parabola** arcs up and becomes the curve of a hill.
+3. A **generic university clock tower** with a pitched roof and a round clock face. Simple shapes only; it should feel like a campus without depicting a specific real building. Next to it, a low **lecture-theatre** block with a row of tall windows.
+4. **Trees** drawn as circles on sticks, like the reference, one of them a **right-angle triangle** with a small `θ` arc at its base.
+5. A **chalkboard** outline on two legs with a short **sine wave** and `∫ dx` written on it.
+6. A **compass** (the drawing tool), open, with a dotted **arc** sweeping from its pencil leg across to the right edge.
+7. Small floating symbols scattered sparsely in the sky: `√`, `Σ`, `Δ`, `÷`.
+8. A ground line running the full width, with a few blades of grass as short ticks.
 
-Draw the custom line icons by hand as SVGs, 24px grid, 1.5px stroke, round caps, `currentColor`:
-- Problem: a closed book with a question mark, a clock with a lightning bolt, a speech bubble with a question mark, a downward-trending line
-- Courses: x², ∫, a stack of papers with a tick, a chat bubble
-- UI: chevron `»`, plus/close, WhatsApp glyph, phone, download arrow
+**Style rules:**
+- **Stroke only, no fills.** 1.5px stroke at a 1440px-wide render, round caps and joins, `vector-effect: non-scaling-stroke`.
+- Stroke colours are spread across the blue range so it reads as pastel, not flat: `--sky` (most strokes), `--blue-bright` (the axis, parabola and clock hands), `--navy` at 60% (the ground and tower outline), and `--sky` at 50% for the clouds. No fills anywhere, including the clouds.
+- The composition is about 3.2:1 on desktop. On mobile, use a cropped 1.6:1 variant centred on the tower + parabola (provide two `viewBox`es, or two `<symbol>`s).
+- Generous empty space at the top. The illustration sits low in the hero, like the reference.
 
-Don't use an icon library. The hand-drawn set keeps the look consistent with the reference's sparse line work.
-
----
-
-## 5. Promo screens (Play Store screenshot style)
-
-Four tall promotional panels, styled like the feature screenshots on an app-store listing: a bold caption at the top and a supporting visual below. Used in two places:
-1. On the site, inside phone frames, in the Promo showcase section.
-2. As downloadable PNGs for WhatsApp status and Instagram stories.
-
-**Build them as real React components** in `src/app/promo/page.tsx`. Each panel is a fixed 1080×1920 element. Add `scripts/export-promo.mjs`, which uses Playwright to open `/promo?panel=N`, screenshot each panel at 1080×1920, and save it to `public/promo/panel-N.png`. Run it as part of `npm run assets` against a local `next start`.
-
-**Shared panel style:** an `--ink` background with a faint blue grid-paper texture; the logo at the top (small); a large caption (Space Grotesk 700, about 96px, white, key words in `--blue`); a visual block in the middle; and a small footer with `Enquiries · 0811 580 6175`.
-
-| # | Caption | Visual | Small line |
-|---|---|---|---|
-| 1 | `Struggling with MTH101 or MTH102?` | A particle-dot version of the portrait (use `static.png`) with maths glyphs floating off it | `There's still time.` |
-| 2 | `25% off. Both courses.` | A huge `₦15,000` with `₦20,000` struck through above it | `Early Bird ends 25 Dec 2026` |
-| 3 | `Algebra. Trig. Calculus.` | A 2×3 grid of topic chips (from the Courses topic lists) | `Taught by RichProff` |
-| 4 | `Classes start 22 Jan 2027.` | A calendar-style date tile with "22 JAN" large, and an "Enroll now" pill under it | `WhatsApp 0811 580 6175` |
-
-Phone frame on the site: draw it as a CSS/SVG mockup (rounded 48px corners, a thin `--ink-3` bezel, a notch). Don't use a branded device image.
+**Animation:**
+- On load, every path draws itself in using `stroke-dasharray`/`stroke-dashoffset` (CSS keyframes), grouped and staggered left to right over 2.4s total.
+- Idle loops (CSS only): the sine wave on the chalkboard redraws every 6s, the compass's pencil leg swings ±3° every 5s, the clock's minute hand rotates once every 60s, and the floating symbols bob ±4px.
+- Paused or reduced motion: render fully drawn, with no loops.
+- Inline the SVG in the Hero component (no network request) and keep it under 25 kB.
 
 ---
 
-## 6. Textures and patterns
+## 3. Provocation background (optional)
 
-- **Grid paper:** an SVG pattern of 32px cells with 1px lines at `rgba(47,123,255,0.06)`. Use it on dark sections behind the stats and on the promo panels.
-- **Noise:** a 2% film-grain overlay (a static PNG, 128px tile) over the whole page to take the edge off the flat colour, as on the reference.
-- **Glow:** a single soft radial glow behind the Early Bird pricing card, `--blue` at 15% opacity.
+If `class-1.jpg` exists, use it as a full-bleed background for the dark provocation section, at 20% opacity, blurred 12px, and greyscale under a `--night` → transparent gradient. If not, use the plain `--night` background with the `--navy` radial glow only.
+
+---
+
+## 4. Photo placeholders
+
+When a class photo is missing, render this card instead (as a component, not an image): `--panel` fill, a faint 24px graph-paper grid in `--line`, a single large line-art maths glyph (`∫`, `Δ` or `√`, rotating per card) in `--sky` at 1.5px stroke, and a small chip `PHOTO COMING SOON`. Mark it `placeholder: true`.
+
+When the tutor photo is missing: a `--panel` rounded rectangle at 4:5 with a centred 120px InitialAvatar "RP" and the three-bar mark beneath it.
+
+---
+
+## 5. Icons
+
+Hand-draw these as SVGs on a 24px grid, scaled to 40px in cards. Each uses two tones: a 1.5px main stroke in `--ink`, plus one small accent shape in `--blue-bright`, like the reference's single-colour accent on its value icons. Round caps. No icon library.
+
+- **Explains the why:** a lightbulb whose filament is a small `?` (accent: the `?`)
+- **Knows the exam:** an exam sheet with three lines and a tick (accent: the tick)
+- **No question is too basic:** a raised hand with a small speech bubble (accent: the bubble)
+- **UI:** the long arrow `⟶`, short arrow `→`, plus/close, pause and play (two bars / triangle), a 16px star, the WhatsApp glyph, phone, download, copy, and a check (used for "COPIED").
+
+---
+
+## 6. Three-bar motif
+
+- **Vertical (icon and divider):** three rounded rects, 4px wide with a 3px gap, in `--navy`, `--blue-bright` and `--sky`. Icon height 16px; divider height 32px.
+- **Horizontal (tagline mark):** three stacked rounded bars, 4px tall with a 3px gap, widths 40px / 32px / 24px, in the same colours top to bottom.
+- One `ThreeBars` component with `orientation` and `size` props, plus an `animated` prop for the equaliser pulse inside buttons.
+
+---
+
+## 7. Promo screens (Play-Store-style panels)
+
+Four 1080×1920 panels for WhatsApp status and Instagram stories, **restyled to the minimal look**. They're built as React components in `src/app/promo/page.tsx` (`?panel=1..4`), exported to `public/promo/panel-N.png` by `scripts/export-promo.mjs` (Playwright, local only), and shown on the site in the phone frames.
+
+**Shared style:** a white background with a pastel wash from one corner; the logo at the top-left; an uppercase eyebrow in `--blue`; a big staggered Poppins 600 headline (about 120px) in `--ink`, with one key phrase in `--blue`; the three-bar mark; a solid pill with an offset `--navy` shadow at the bottom; and the footer line "0811 580 6175" in `--grey`.
+
+| # | Eyebrow | Headline (staggered) | Supporting element | Pill |
+|---|---|---|---|---|
+| 1 | `2026/2027 SESSION` | `Struggling with / MTH101 or / MTH102?` | A cropped slice of the hero line-art (parabola + tower) | `THERE'S STILL TIME` |
+| 2 | `EARLY BIRD` | `25% off. / Both courses.` | Large `₦15,000`, with `₦20,000` struck through above it in `--grey` | `ENDS 25 DEC 2026` |
+| 3 | `WHAT YOU'LL LEARN` | `Algebra. / Trig. / Calculus.` | Six `--ice` chips: Indices · Logarithms · Trig identities · Limits · Differentiation · Integration **(PLACEHOLDER topics)** | `TAUGHT BY RICHPROFF` |
+| 4 | `CLASSES START` | `22 January / 2027.` | A calendar tile (white card, 1.5px ink border, sky offset shadow) showing `22` large and `JAN` above it | `TALK TO RICHPROFF` |
+
+Commit the generated PNGs to the repo, because the export doesn't run on Vercel.
