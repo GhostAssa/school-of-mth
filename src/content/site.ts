@@ -356,7 +356,6 @@ export const site = {
       { placeholder: true, value: 3, suffix: "", label: "Years teaching" },
     ] as Stat[],
     photo: {
-      ...(assets.tutor.placeholder ? { placeholder: true as const } : {}),
       src: "/photos/tutor",
       alt: "RichProff, founder and tutor of School of MTH",
     },
@@ -383,8 +382,6 @@ export const site = {
         { title: "Integration", chip: "MTH102" },
       ],
     },
-    /** Which class photos exist (written by scripts/photos.mjs). Index 0–1 = featured. */
-    photos: assets.classes,
     photoComingSoon: "Photo coming soon",
   },
 

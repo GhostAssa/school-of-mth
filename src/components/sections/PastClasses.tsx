@@ -7,7 +7,7 @@ import { Chip, Eyebrow, PlaceholderBadge } from "../ui/Text";
 /** Past classes (DESIGN.md §3.11): two featured cards, then a swipeable row of small cards. */
 export function PastClasses() {
   const p = site.pastClasses;
-  const hasPhoto = (i: number) => p.photos[i] && !p.photos[i].placeholder;
+  const hasPhoto = (i: number) => !!site.assets.classes[i] && !site.assets.classes[i].placeholder;
   return (
     <section aria-label="Past classes" className="section-y overflow-x-clip">
       <div className="container-x">

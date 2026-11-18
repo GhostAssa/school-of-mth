@@ -7,7 +7,7 @@ import { Eyebrow, TwoToneText } from "../ui/Text";
 /** Contact (DESIGN.md §3.15): the person-first close. "You talk straight to me." */
 export function Contact() {
   const c = site.contactSection;
-  const hasPhoto = !site.tutor.photo.placeholder;
+  const hasPhoto = !site.assets.tutor.placeholder;
   return (
     <section id="contact" className="wash wash-br section-y">
       <div className="container-x">

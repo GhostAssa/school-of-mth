@@ -2,7 +2,7 @@ import { site } from "@/content/site";
 
 export type PlaceholderRow = { field: string; preview: string };
 
-const PREVIEW_KEYS = ["question", "quote", "title", "text", "lead", "score", "note", "src"] as const;
+const PREVIEW_KEYS = ["question", "quote", "title", "text", "lead", "value", "count", "note", "src"] as const;
 
 /** Walk the content tree and list every object flagged `placeholder: true`. */
 export function collectPlaceholders(node: unknown = site, path = "site"): PlaceholderRow[] {

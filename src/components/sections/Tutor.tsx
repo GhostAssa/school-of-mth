@@ -15,7 +15,7 @@ export function Tutor() {
       <div className="container-x">
         <div className="grid items-center gap-16 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-24">
           <div className="relative mx-auto w-full max-w-[460px] pb-8 md:mx-0">
-            {t.photo.placeholder ? (
+            {site.assets.tutor.placeholder ? (
               <TutorPlaceholder className="aspect-[4/5] w-full rounded-[24px]" />
             ) : (
               <Photo
