@@ -2,7 +2,7 @@ import { site } from "@/content/site";
 import { ArrowLink } from "../ui/ArrowLink";
 import { Photo, TutorPlaceholder } from "../ui/Photo";
 import { StatCounter } from "../ui/StatCounter";
-import { Eyebrow, PlaceholderBadge, TwoToneText } from "../ui/Text";
+import { Eyebrow, TwoToneText } from "../ui/Text";
 
 /**
  * Tutor (DESIGN.md §3.10): the 4:5 photo with an overlapping caption card, then the name,
@@ -39,7 +39,6 @@ export function Tutor() {
             <h2 className="h2 text-ink">{t.name}</h2>
             <p className="mt-3 text-grey">{t.role}</p>
             <TwoToneText text={t.bio} className="mt-8 max-w-[560px]" />
-            <PlaceholderBadge show={!!t.bio.placeholder} />
             <ArrowLink href={site.contact.whatsapp} className="mt-10">
               {t.link}
             </ArrowLink>

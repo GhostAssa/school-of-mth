@@ -249,63 +249,48 @@ export const site = {
     },
   },
 
-  afterClass: {
-    eyebrow: "And after?",
-    h2: ["Support that doesn't stop", "when the class ends."],
-    text: tt(
-      "A tutorial shouldn't disappear the moment you leave the room. ‖ Here's what continues between classes.",
-    ),
-    items: {
-      placeholder: true,
-      list: [
-        {
-          title: "Questions between classes",
-          body: "Stuck on a question at night? Send it, and get pointed in the right direction.",
-        },
-        {
-          title: "Revision before exams",
-          body: "Focused revision sessions just before the exam, on the topics that come up most.",
-        },
-        {
-          title: "Ready for next semester",
-          body: "Students who do well can continue into the next set of courses.",
-        },
-      ],
-    },
-  },
-
+  /**
+   * Why RichProff, in his students' own words: every line below comes from the November 2026
+   * feedback form (lightly tidied, nothing added). Nothing here is marketing copy.
+   */
   why: {
-    eyebrow: "Why RichProff",
-    h2: ["Clear. Patient.", "Built around the exam."],
+    eyebrow: "In his students' words",
+    /** "Very explanatory class, experienced teacher, the classes were really fun" (Ivienagbor Ebenezer). */
+    h2: ["Explanatory. Experienced.", "Fun."],
     cards: [
       {
         icon: "why",
-        title: "Explains the why",
-        body: "Every formula comes with the reason it works, so you can use it on questions you haven't seen.",
-      },
-      {
-        icon: "exam",
-        title: "Knows the exam",
-        body: "Lessons follow how MTH101 and MTH102 are actually examined, not just the textbook order.",
+        title: "Knows mathematics in depth",
+        quote: "No matter how difficult a problem is, he will find his way around it.",
+        by: "Taiwo Oladimeji",
       },
       {
         icon: "hand",
-        title: "No question is too basic",
-        body: "Nobody gets made to feel slow. If you didn't get it, we go again.",
+        title: "An expert in what students need",
+        quote: "Not only in the course but in recognising the needs of the students.",
+        by: "Ekwueme Danny",
+      },
+      {
+        icon: "exam",
+        title: "A good place to understand lectures",
+        quote: "The class interaction makes it both academic and social.",
+        by: "Babalola Francis",
       },
     ] as const,
+    /** Words students used to describe RichProff and his classes. */
     words: {
-      placeholder: true,
       list: [
-        "Patient",
-        "Clear",
-        "Exam-focused",
-        "Friendly",
-        "Structured",
-        "Encouraging",
-        "Practical",
-        "Straight-talking",
+        "Explanatory",
+        "Experienced",
+        "Expert",
+        "Honest",
+        "Fun",
+        "Exciting",
+        "Interesting",
+        "Laid back but challenging",
+        "Academic and social",
       ],
+      caption: "Words students used in the School of MTH feedback form, November 2026.",
     },
   },
 
@@ -367,12 +352,10 @@ export const site = {
     role: "Founder and tutor, School of MTH",
     /** RichProff's own line (Nov 2026). */
     quote: { text: "“It's not how far, but how well.”" },
-    bio: {
-      placeholder: true,
-      ...tt(
-        "RichProff teaches first-year mathematics at School of MTH, focusing on the courses that trip students up most: MTH101 and MTH102. ‖ His classes break each topic down step by step, then practise it the way it shows up in the exam.",
-      ),
-    },
+    /** First sentence: what he teaches. Second: how students describe him (feedback form, Nov 2026). */
+    bio: tt(
+      "RichProff teaches first-year mathematics at School of MTH: MTH101, MTH102 and MTH103. ‖ His students call him an expert who knows mathematics in depth, an honest teacher, and someone whose classes are laid back but challenging.",
+    ),
     link: "Message RichProff",
     stats: [
       { placeholder: true, value: 500, suffix: "+", label: "Students taught" },

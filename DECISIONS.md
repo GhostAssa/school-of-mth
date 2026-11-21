@@ -84,3 +84,12 @@ No new runtime dependencies. Removed `three`, `@react-three/fiber` and `@types/t
 - Quotes are **shortened to the main point with light grammar fixes**, adding nothing they didn't say. The disclaimer says so. Names are given as two names and each card shows the student's department and their own star rating.
 - The form's "what needs attention" answers are **not published**. Requests: more graded drills from elementary to harder questions, weekly mocks (Ebiaku Christian), and class frequency and duration (Boluwatife Afolabi-Sule).
 - **Overflow fix:** the cards' screen-reader text was absolutely positioned with no positioned ancestor inside the carousel, so it escaped the scroll container and let the page scroll sideways. Carousel slides and review cards are now `relative`.
+
+## Copy from students' own words (22 Nov 2026)
+
+- **Why RichProff** now uses only the feedback form, replacing the invented copy ("Clear. Patient. Built around the exam.", "Explains the why", "Knows the exam", "No question is too basic", and the Patient / Clear / Exam-focused / Friendly / Structured… chips):
+  - eyebrow "In his students' words"; headline "Explanatory. Experienced. / Fun." (Ivienagbor Ebenezer: "Very explanatory class, experienced teacher, the classes were really fun");
+  - three cards, each a student's statement with their name: "Knows mathematics in depth" (Taiwo Oladimeji), "An expert in what students need" (Ekwueme Danny), "A good place to understand lectures" (Babalola Francis);
+  - word chips are the exact words students used: Explanatory, Experienced, Expert, Honest, Fun, Exciting, Interesting, Laid back but challenging, Academic and social. A caption credits the form.
+- **"Support that doesn't stop when the class ends" (After class) is removed.** All of it was placeholder and no student mentioned it.
+- **Tutor bio:** the placeholder second sentence is replaced by how students describe him ("an expert who knows mathematics in depth, an honest teacher, and someone whose classes are laid back but challenging"). The first sentence states what he teaches (MTH101, MTH102 and MTH103).

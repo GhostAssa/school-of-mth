@@ -2,7 +2,6 @@ import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { LenisProvider } from "@/components/providers/LenisProvider";
 import { MotionProvider } from "@/components/providers/MotionProvider";
-import { AfterClass } from "@/components/sections/AfterClass";
 import { Contact } from "@/components/sections/Contact";
 import { FAQ } from "@/components/sections/FAQ";
 import { Hero } from "@/components/sections/Hero";
@@ -52,7 +51,6 @@ export default function Home() {
         <Provocation />
         <Steps />
         <PackageBuilder />
-        <AfterClass />
         <WhyRichProff />
         <Reviews />
         <Tutor />

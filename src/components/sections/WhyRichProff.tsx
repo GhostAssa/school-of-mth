@@ -1,7 +1,7 @@
 import { site } from "@/content/site";
 import { Reveal, RevealItem } from "../ui/Reveal";
 import { StaggerHeading } from "../ui/StaggerHeading";
-import { Eyebrow, PlaceholderBadge } from "../ui/Text";
+import { Eyebrow } from "../ui/Text";
 import { Photo } from "../ui/Photo";
 import { VALUE_ICONS } from "../ui/ValueIcons";
 
@@ -15,9 +15,13 @@ const SIZES = [
   "text-[13px]",
   "text-[17px]",
   "text-[15px]",
+  "text-[14px]",
 ];
 
-/** Why RichProff (DESIGN.md §3.8): three icon cards, then a wrapping cloud of word chips. */
+/**
+ * Why RichProff (DESIGN.md §3.8), in his students' words: three attributed quotes from the
+ * feedback form, then a cloud of the words students used, beside a class photo.
+ */
 export function WhyRichProff() {
   const { eyebrow, h2, cards, words } = site.why;
   return (
@@ -40,7 +44,8 @@ export function WhyRichProff() {
               >
                 <Icon />
                 <h3 className="h3 mt-8 text-ink">{card.title}</h3>
-                <p className="mt-3 text-grey">{card.body}</p>
+                <blockquote className="mt-3 text-grey">“{card.quote}”</blockquote>
+                <p className="eyebrow mt-5 text-blue">— {card.by}</p>
               </RevealItem>
             );
           })}
@@ -49,7 +54,7 @@ export function WhyRichProff() {
         <div className="mt-12 grid items-center gap-10 lg:mt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)] lg:gap-16">
           <div>
             <ul
-              aria-label="In a few words"
+              aria-label="Words students used"
               className="flex max-w-[860px] flex-wrap items-center gap-x-3 gap-y-3.5"
             >
               {words.list.map((word, i) => (
@@ -61,10 +66,7 @@ export function WhyRichProff() {
                 </li>
               ))}
             </ul>
-            <PlaceholderBadge
-              show={!!words.placeholder}
-              className="mt-3 !ml-0"
-            />
+            <p className="meta mt-5 text-grey">{words.caption}</p>
           </div>
           {!site.assets.classes[3]?.placeholder && (
             <Photo
