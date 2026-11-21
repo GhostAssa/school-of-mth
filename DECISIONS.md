@@ -75,3 +75,12 @@ No new runtime dependencies. Removed `three`, `@react-three/fiber` and `@types/t
 - **Section padding** tightened from the brief's 88 / 144px to 72 / 104px (mobile / desktop).
 - **MTH103 is offered, not signed up for.** It's removed from the package builder and from every "ask for the price" prompt. It stays as information: the FAQ ("Yes. RichProff also teaches MTH103… This session's registration is for MTH101 and MTH102."), a line under the package cards, the MTH103 tags on the Vectors and Coordinate geometry cards, and flyer 3 ("Courses RichProff teaches"). Flyer 1 is back to "MTH101 or MTH102?". The builder and message logic are back to the confirmed two-course version.
 - **Flyers are no longer on the site.** The "Share it" section and `public/promo/` are removed. `scripts/export-promo.mjs` now writes `flyers/school-of-mth-flyer-1…4-*.png` in the repo (not deployed as a page section), and copies also live in `Rich/flyers/`. The `/promo` route stays (no-index) only so the flyers can be regenerated.
+
+## Real student reviews (22 Nov 2026)
+
+- Source: the Google Form "Feedback form for RichProff's School of MTH" (CSV export, 6 responses, 19 Nov 2026). All 6 respondents answered "Yes" to publishing their feedback.
+- **Overall score is calculated, not typed:** `FORM_RATINGS = [5, 5, 4, 5, 5, 5]` in `site.ts`. The average 4.83 is shown as **4.8**, "from 6 student reviews", with a star breakdown (5★ ×5, 4★ ×1) under the score. The intro rating badge uses the same number and links to the reviews.
+- **Five reviews shown**, chosen for clear, quotable wording: Ekwueme Danny, Ebiaku Christian, Taiwo Oladimeji, Ivienagbor Ebenezer and Babalola Francis. Boluwatife Afolabi-Sule's 5★ ("Everything is on point") counts in the score but is too short for a card.
+- Quotes are **shortened to the main point with light grammar fixes**, adding nothing they didn't say. The disclaimer says so. Names are given as two names and each card shows the student's department and their own star rating.
+- The form's "what needs attention" answers are **not published**. Requests: more graded drills from elementary to harder questions, weekly mocks (Ebiaku Christian), and class frequency and duration (Boluwatife Afolabi-Sule).
+- **Overflow fix:** the cards' screen-reader text was absolutely positioned with no positioned ancestor inside the carousel, so it escaped the scroll container and let the page scroll sideways. Carousel slides and review cards are now `relative`.

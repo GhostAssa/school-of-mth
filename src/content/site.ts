@@ -24,7 +24,7 @@ function tt(text: string): TwoTone {
 }
 
 export type FaqItem = Placeholder & { question: string; answer: string };
-export type Review = Placeholder & { quote: string; name: string; meta: string };
+export type Review = Placeholder & { quote: string; name: string; meta: string; rating: number };
 export type Stat = Placeholder & { value: number; suffix: string; label: string };
 export type TileId = "mth101" | "mth102" | "examPrep" | "oneOnOne";
 export type Tile = Placeholder & {
@@ -34,6 +34,15 @@ export type Tile = Placeholder & {
   /** How the tile reads inside the generated message. */
   inMessage: string;
 };
+
+/**
+ * "Feedback form for RichProff's School of MTH" (Google Form, 19 Nov 2026): every rating
+ * submitted, in order. All 6 respondents authorised publishing their feedback. The overall
+ * score and the star breakdown are calculated from this list, not typed in.
+ */
+const FORM_RATINGS = [5, 5, 4, 5, 5, 5];
+const average = FORM_RATINGS.reduce((a, b) => a + b, 0) / FORM_RATINGS.length;
+const SCORE = average.toFixed(1); // 4.83 → "4.8"
 
 const WHATSAPP = "https://wa.me/2348115806175";
 const TEL = "tel:+2348115806175";
@@ -119,7 +128,7 @@ export const site = {
       "We don't rush through the syllabus. We start with where you're stuck. ‖ First we find the gaps, then we fill them, then we drill past questions until the exam hall feels familiar.",
     ),
     cta: "Talk to RichProff",
-    rating: { placeholder: true, score: "4.9", label: "Student rating" },
+    rating: { score: SCORE, label: "Student rating" },
   },
 
   provocation: {
@@ -303,42 +312,52 @@ export const site = {
   reviews: {
     eyebrow: "Student reviews",
     h2: ["What past students", "say about the classes."],
-    score: { placeholder: true, value: "4.9", count: "from 40 student reviews" },
+    score: {
+      value: SCORE,
+      count: `from ${FORM_RATINGS.length} student reviews`,
+      ratings: FORM_RATINGS,
+      /** Count per star, 5 → 1, for the breakdown bars. */
+      breakdown: [5, 4, 3, 2, 1].map((stars) => ({ stars, count: FORM_RATINGS.filter((r) => r === stars).length })),
+    },
+    /** The five clearest responses from the form, shortened to their main point. */
     items: [
       {
-        placeholder: true,
-        quote: "I went from dreading MTH102 to actually enjoying calculus. Everything finally made sense.",
-        name: "T. A.",
-        meta: "Oct 2026 · MTH102",
+        quote:
+          "Laid back but challenging. He's definitely an expert, not only in the course but in recognising what students need, switching easily between lecturing, jokes and breaks.",
+        name: "Ekwueme Danny",
+        meta: "Computer Science",
+        rating: 5,
       },
       {
-        placeholder: true,
-        quote: "He doesn't just teach the topic, he teaches how the exam asks it. That changed everything for me.",
-        name: "F. O.",
-        meta: "Sep 2026 · MTH101",
+        quote:
+          "School of MTH made me believe there's no concept I can't master. It improved me considerably and broke the limits I had set for myself.",
+        name: "Ebiaku Christian",
+        meta: "Medicine (MBBS)",
+        rating: 4,
       },
       {
-        placeholder: true,
-        quote: "Patient, clear and funny. I never felt silly asking a question.",
-        name: "D. E.",
-        meta: "Aug 2026 · MTH101",
+        quote:
+          "RichProff knows mathematics in depth. No matter how difficult a problem is, he finds his way around it, and his classes are interesting and fun.",
+        name: "Taiwo Oladimeji",
+        meta: "Electrical & Electronics Engineering",
+        rating: 5,
       },
       {
-        placeholder: true,
-        quote: "The past-question drills were the reason I wasn't scared on exam day.",
-        name: "S. K.",
-        meta: "Oct 2026 · MTH102",
+        quote: "Very explanatory classes and an experienced teacher. The classes were really fun and exciting.",
+        name: "Ivienagbor Ebenezer",
+        meta: "Medicine & Surgery",
+        rating: 5,
       },
       {
-        placeholder: true,
-        quote: "Best decision of my first semester.",
-        name: "B. I.",
-        meta: "Jul 2026 · MTH101",
+        quote:
+          "A great place to understand lectures to the max. The class interaction made it both academic and social.",
+        name: "Babalola Francis",
+        meta: "Statistics",
+        rating: 5,
       },
     ] as Review[],
     disclaimer: {
-      placeholder: true,
-      text: "Reviews come from past School of MTH students and are shared with their permission.",
+      text: "From School of MTH's student feedback form, November 2026. Shared with each student's permission; some reviews are shortened.",
     },
   },
 

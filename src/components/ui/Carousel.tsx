@@ -94,7 +94,7 @@ export function Carousel({ children, label, interval = 6000 }: { children: React
             key={i}
             aria-roledescription="slide"
             aria-label={`${i + 1} of ${items.length}`}
-            className="w-[85vw] max-w-[340px] shrink-0 snap-start md:w-[340px]"
+            className="relative w-[85vw] max-w-[340px] shrink-0 snap-start md:w-[340px]"
           >
             {child}
           </li>

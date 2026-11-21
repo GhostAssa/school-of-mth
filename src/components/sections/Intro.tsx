@@ -3,7 +3,7 @@ import { Stars } from "../ui/Badges";
 import { Photo } from "../ui/Photo";
 import { PillButton } from "../ui/PillButton";
 import { Reveal, RevealItem } from "../ui/Reveal";
-import { PlaceholderBadge, TwoToneText } from "../ui/Text";
+import { TwoToneText } from "../ui/Text";
 import { ThreeBars } from "../ui/ThreeBars";
 
 /**
@@ -29,10 +29,9 @@ export function Intro() {
               {rating.score}
             </span>
             <span className="flex flex-col gap-1.5">
-              <span className="meta text-grey">
-                {rating.label}
-                <PlaceholderBadge show={!!rating.placeholder} />
-              </span>
+              <a href="#reviews" className="meta text-grey underline-offset-4 hover:text-ink hover:underline">
+                {rating.label} · {site.reviews.score.count.replace("from ", "")}
+              </a>
               <Stars />
               <span className="sr-only">{`${rating.score} out of 5`}</span>
             </span>

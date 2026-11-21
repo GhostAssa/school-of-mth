@@ -1,11 +1,12 @@
 import { StarIcon } from "./Icons";
 
-/** Five stars in --blue. Decorative: always pair with a text rating. */
-export function Stars({ size = 16, className = "" }: { size?: number; className?: string }) {
+/** Five stars: `value` of them in --blue, the rest in --line. Decorative: pair with a text rating. */
+export function Stars({ size = 16, value = 5, className = "" }: { size?: number; value?: number; className?: string }) {
+  const filled = Math.round(value);
   return (
-    <span className={`inline-flex gap-0.5 text-blue ${className}`} aria-hidden>
+    <span className={`inline-flex gap-0.5 ${className}`} aria-hidden>
       {[0, 1, 2, 3, 4].map((i) => (
-        <StarIcon key={i} size={size} />
+        <StarIcon key={i} size={size} className={i < filled ? "text-blue" : "text-line"} />
       ))}
     </span>
   );
