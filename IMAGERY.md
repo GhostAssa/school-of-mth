@@ -24,8 +24,8 @@ Write `scripts/photos.mjs` (using `sharp`):
 
 Keep the v1 mark and rebuild the wordmark for the new type.
 
-**Mark:** a radical sign `√` drawn as one continuous stroke that doubles as a check mark: a short down-stroke, a long up-stroke, then a horizontal overbar. Round caps and joins, stroke width 12% of the height, in `--blue`.
-Geometry (viewBox 0 0 100 100): `M14 58 L30 80 L58 16 L90 16`.
+**Mark (updated Nov 2026, replaces the √ tick):** a navy school crest with a thin `--sky` keyline inside, holding a white R (for RichProff) whose leg kicks out in `--sky`. Round caps and joins.
+Geometry (viewBox 0 0 100 100): shield `M50 4 L90 16 V48 C90 72 72 88 50 96 C28 88 10 72 10 48 V16 Z`; R `M37 71 V31 H51.5 A11.5 11.5 0 0 1 51.5 54 H37` + leg `M50 54 L65 71`, stroke 9. Source of truth: `src/components/brand/Mark.tsx`.
 
 **Wordmark:** "School of" in Poppins 400, `--grey`, 0.55× the size, above "MTH" in Poppins 600, `--ink`. The mark sits to the left, as tall as both lines.
 

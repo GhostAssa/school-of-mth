@@ -15,6 +15,8 @@ export const TOKENS = {
   ink: "#0E0F12",
   grey: "#5F6675",
   blue: "#1F5FE0",
+  navy: "#0A1F5C",
+  sky: "#7FB8FF",
 };
 
 export function ensureDir(path) {

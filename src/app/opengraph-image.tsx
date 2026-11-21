@@ -39,7 +39,29 @@ export default async function OpengraphImage() {
             "radial-gradient(circle at 100% 100%, rgba(127,184,255,0.35) 0%, #EAF2FF 28%, rgba(255,255,255,0) 52%)",
         }}
       >
-        <div style={{ display: "flex", fontSize: 22, fontWeight: 600, letterSpacing: 3, color: "#1F5FE0" }}>
+        <div
+          style={{ display: "flex", alignItems: "center", gap: 18, fontSize: 22, fontWeight: 600, letterSpacing: 3, color: "#1F5FE0" }}
+        >
+          {/* The crest-R mark (src/components/brand/Mark.tsx). */}
+          <svg width="56" height="56" viewBox="0 0 100 100">
+            <path d="M50 4 L90 16 V48 C90 72 72 88 50 96 C28 88 10 72 10 48 V16 Z" fill="#0A1F5C" />
+            <path
+              d="M50 10 L84 20 V48 C84 68 69 82 50 89 C31 82 16 68 16 48 V20 Z"
+              fill="none"
+              stroke="#7FB8FF"
+              strokeWidth="2"
+              opacity="0.55"
+            />
+            <path
+              d="M37 71 V31 H51.5 A11.5 11.5 0 0 1 51.5 54 H37"
+              fill="none"
+              stroke="#FFFFFF"
+              strokeWidth="9"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <path d="M50 54 L65 71" fill="none" stroke="#7FB8FF" strokeWidth="9" strokeLinecap="round" />
+          </svg>
           SCHOOL OF MTH · RICHPROFF
         </div>
         <div style={{ display: "flex", flexDirection: "column", marginTop: 28, color: "#0E0F12", fontWeight: 600 }}>

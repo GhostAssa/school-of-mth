@@ -1,5 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 52" width="150" height="52">
-  <g transform="scale(0.52)"><path d="M14 58 L30 80 L58 16 L90 16" fill="none" stroke="#1F5FE0" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <g transform="scale(0.52)">
+  <path d="M50 4 L90 16 V48 C90 72 72 88 50 96 C28 88 10 72 10 48 V16 Z" fill="#0A1F5C"/>
+  <path d="M50 10 L84 20 V48 C84 68 69 82 50 89 C31 82 16 68 16 48 V20 Z" fill="none" stroke="#7FB8FF" stroke-width="2" opacity="0.55"/>
+  <path d="M37 71 V31 H51.5 A11.5 11.5 0 0 1 51.5 54 H37" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M50 54 L65 71" fill="none" stroke="#7FB8FF" stroke-width="9" stroke-linecap="round"/></g>
   <text x="58" y="20" font-family="Poppins, 'Segoe UI', Arial, sans-serif" font-weight="400" font-size="14" fill="#5F6675">School of</text>
   <text x="57" y="45" font-family="Poppins, 'Segoe UI', Arial, sans-serif" font-weight="600" font-size="26" letter-spacing="-0.5" fill="#0E0F12">MTH</text>
 </svg>
