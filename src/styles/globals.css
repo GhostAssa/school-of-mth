@@ -193,10 +193,11 @@
   margin-inline: auto;
   padding-inline: 24px;
 }
+/* Tightened from the brief's 88 / 144px so photo-led sections don't float in white space. */
 @utility section-y {
-  padding-block: 88px;
+  padding-block: 72px;
   @media (min-width: 1024px) {
-    padding-block: 144px;
+    padding-block: 104px;
   }
 }
 @utility measure {

@@ -1,12 +1,14 @@
-// IMAGERY.md §7 — screenshot each 1080×1920 promo panel to public/promo/panel-N.png.
+// IMAGERY.md §7 — screenshot each 1080×1920 flyer to flyers/school-of-mth-flyer-N.png.
+// The flyers are files for RichProff to share (WhatsApp status / Instagram story); the site no longer shows them.
 // Expects the site running locally (`npm run assets` starts `next start` for you, or set PROMO_BASE_URL).
 // Local-only: Playwright is a devDependency and never part of `next build`.
 import { chromium } from "playwright";
 import { join } from "node:path";
-import { PUBLIC, ensureDir, log } from "./lib.mjs";
+import { ROOT, ensureDir, log } from "./lib.mjs";
 
 const BASE = process.env.PROMO_BASE_URL ?? "http://localhost:3000";
-const OUT = ensureDir(join(PUBLIC, "promo"));
+const OUT = ensureDir(join(ROOT, "flyers"));
+const NAMES = ["", "struggling", "early-bird", "three-courses", "how-well"];
 
 async function main() {
   const browser = await chromium.launch();
@@ -22,8 +24,9 @@ async function main() {
     await page.evaluate(() => document.fonts.ready);
     const panel = page.locator(`[data-panel="${n}"]`);
     await panel.waitFor();
-    await panel.screenshot({ path: join(OUT, `panel-${n}.png`) });
-    log("promo", `panel-${n}.png`);
+    const file = `school-of-mth-flyer-${n}-${NAMES[n]}.png`;
+    await panel.screenshot({ path: join(OUT, file) });
+    log("flyers", file);
   }
   await browser.close();
 }

@@ -10,7 +10,6 @@ import { Intro } from "@/components/sections/Intro";
 import { PackageBuilder } from "@/components/sections/PackageBuilder";
 import { Packages } from "@/components/sections/Packages";
 import { PastClasses } from "@/components/sections/PastClasses";
-import { PromoShowcase } from "@/components/sections/PromoShowcase";
 import { Provocation } from "@/components/sections/Provocation";
 import { Reviews } from "@/components/sections/Reviews";
 import { Steps } from "@/components/sections/Steps";
@@ -59,7 +58,6 @@ export default function Home() {
         <Tutor />
         <PastClasses />
         <Packages />
-        <PromoShowcase />
         <FAQ />
         <Contact />
       </main>

@@ -86,6 +86,13 @@ async function main() {
     log("photos", "class-1 → photos/provocation.* (greyscale, blurred)");
   } else manifest.provocation = { placeholder: true, note: "assets-input/class-1.jpg missing" };
 
+  // RichProff mid-calculation at the whiteboard (whole figure), for the Contact section.
+  const board = findInput("flyer-board");
+  if (board) {
+    await writeSet(treat(sharp(board)).resize(1000, 1000, { fit: "cover" }), join(PHOTOS, "board"));
+    log("photos", "flyer-board → photos/board.* (1000×1000)");
+  }
+
   // Flyer crops at full 1080px width, cut from the originals (the site's card sizes are too small).
   const PROMO = [
     ["promo-portrait", "tutor", 1080, 1240, "north"],

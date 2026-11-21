@@ -62,3 +62,16 @@ No new runtime dependencies. Removed `three`, `@react-three/fiber` and `@types/t
 - **Flyers rebuilt around the real photos:** (1) RichProff at the board with "Struggling with MTH101, MTH102 or MTH103?"; (2) a navy Early Bird price flyer with a 25% OFF sticker and the lecture-theatre photo; (3) three course cards plus his avatar; (4) his portrait with his line and the start date. Dedicated 1080px crops (`public/photos/promo-*.jpg`) come from the originals. Flyer 1 uses `assets-input/flyer-board.jpg`, a whole-figure crop of 20260426_171051. The course topic lines on flyer 3 are placeholders.
 - **Hydration fix:** `next.config.ts` now fixes `NEXT_PUBLIC_BUILD_TIME` once in the parent build process. Each build worker used to compute its own `Date.now()`, so the countdown minute could differ between the prerendered HTML and the client bundle (React error #418).
 - **Not done yet:** the student reviews from the Google Form. The Google Drive connector was disconnected in this session, so the review cards are still the marked placeholders.
+
+## Less empty space, MTH103 sign-up removed, flyers as files (21 Nov 2026)
+
+- **Empty space filled with photos**, where sections were text on one side and blank on the other:
+  - hero: a portrait card with a class close-up and a "Classes start 22 Jan 2027" chip beside the headline (1280px and up only, so the headline keeps its full width on smaller screens);
+  - After class: a photo of students taking notes under the paragraph;
+  - Why RichProff: a classroom photo beside the word chips;
+  - Reviews: a lecture-theatre photo beside the 4.9 score (desktop);
+  - FAQ: a classroom photo under the "Ask on WhatsApp" button (desktop);
+  - Contact: RichProff mid-calculation at the whiteboard (`public/photos/board.*`, from `assets-input/flyer-board.jpg`) opposite the text.
+- **Section padding** tightened from the brief's 88 / 144px to 72 / 104px (mobile / desktop).
+- **MTH103 is offered, not signed up for.** It's removed from the package builder and from every "ask for the price" prompt. It stays as information: the FAQ ("Yes. RichProff also teaches MTH103… This session's registration is for MTH101 and MTH102."), a line under the package cards, the MTH103 tags on the Vectors and Coordinate geometry cards, and flyer 3 ("Courses RichProff teaches"). Flyer 1 is back to "MTH101 or MTH102?". The builder and message logic are back to the confirmed two-course version.
+- **Flyers are no longer on the site.** The "Share it" section and `public/promo/` are removed. `scripts/export-promo.mjs` now writes `flyers/school-of-mth-flyer-1…4-*.png` in the repo (not deployed as a page section), and copies also live in `Rich/flyers/`. The `/promo` route stays (no-index) only so the flyers can be regenerated.

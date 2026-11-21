@@ -4,6 +4,7 @@ import { Carousel } from "../ui/Carousel";
 import { ArrowRight } from "../ui/Icons";
 import { StaggerHeading } from "../ui/StaggerHeading";
 import { Eyebrow, PlaceholderBadge } from "../ui/Text";
+import { Photo } from "../ui/Photo";
 import { ThreeBars } from "../ui/ThreeBars";
 
 /** Reviews (DESIGN.md §3.9): a huge score, stars, a count, then the review carousel. */
@@ -15,18 +16,29 @@ export function Reviews() {
         <Eyebrow>{eyebrow}</Eyebrow>
         <StaggerHeading lines={h2} className="h2 text-ink" />
 
-        <div className="mt-12 lg:mt-16">
-          <div className="flex items-center gap-5">
-            <p className="score text-ink">
-              {score.value}
-              <span className="sr-only"> out of 5</span>
+        <div className="mt-12 flex items-center justify-between gap-12 lg:mt-16">
+          <div>
+            <div className="flex items-center gap-5">
+              <p className="score text-ink">
+                {score.value}
+                <span className="sr-only"> out of 5</span>
+              </p>
+              <Stars size={22} />
+            </div>
+            <p className="mt-3 text-grey">
+              {score.count}
+              <PlaceholderBadge show={!!score.placeholder} />
             </p>
-            <Stars size={22} />
           </div>
-          <p className="mt-3 text-grey">
-            {score.count}
-            <PlaceholderBadge show={!!score.placeholder} />
-          </p>
+          {!site.assets.classes[4]?.placeholder && (
+            <Photo
+              src="/photos/class-5"
+              alt={site.pastClasses.photoAlts[4]}
+              width={800}
+              height={600}
+              className="hidden aspect-[16/9] w-full max-w-[520px] rounded-[24px] object-cover lg:block"
+            />
+          )}
         </div>
 
         <div className="mt-12">

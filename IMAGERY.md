@@ -99,7 +99,7 @@ Hand-draw these as SVGs on a 24px grid, scaled to 40px in cards. Each uses two t
 
 ## 7. Promo screens (Play-Store-style panels)
 
-Four 1080×1920 panels for WhatsApp status and Instagram stories, **restyled to the minimal look**. They're built as React components in `src/app/promo/page.tsx` (`?panel=1..4`), exported to `public/promo/panel-N.png` by `scripts/export-promo.mjs` (Playwright, local only), and shown on the site in the phone frames.
+Four 1080×1920 panels for WhatsApp status and Instagram stories, **restyled to the minimal look**. They're built as React components in `src/app/promo/page.tsx` (`?panel=1..4`), exported to `flyers/school-of-mth-flyer-N-*.png` by `scripts/export-promo.mjs` (Playwright, local only). Since Nov 2026 they are files for RichProff to share and are no longer shown on the site.
 
 **Shared style:** a white background with a pastel wash from one corner; the logo at the top-left; an uppercase eyebrow in `--blue`; a big staggered Poppins 600 headline (about 120px) in `--ink`, with one key phrase in `--blue`; the three-bar mark; a solid pill with an offset `--navy` shadow at the bottom; and the footer line "0811 580 6175" in `--grey`.
 

@@ -16,7 +16,7 @@ export function Intro() {
   return (
     <section
       aria-label="About School of MTH"
-      className="pt-14 pb-[88px] lg:pt-20 lg:pb-36"
+      className="pt-10 pb-[72px] lg:pt-14 lg:pb-[104px]"
     >
       <Reveal className="container-x">
         <RevealItem>

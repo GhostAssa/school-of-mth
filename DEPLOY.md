@@ -9,7 +9,7 @@ Run these in order, and fix any failure before moving on:
 ```bash
 node scripts/photos.mjs           # process assets-input/ → public/photos, public/brand
 npm run build && npm run start &  # needed for the promo export
-node scripts/export-promo.mjs     # → public/promo/panel-1..4.png (Playwright, local only)
+node scripts/export-promo.mjs     # → flyers/school-of-mth-flyer-1..4-*.png (Playwright, local only)
 npm run lint
 npx tsc --noEmit
 npm run build
@@ -30,7 +30,7 @@ Then confirm:
 - Framework preset: Next.js (auto-detected). No `vercel.json` is needed.
 - `package.json` → `"engines": { "node": ">=20" }`.
 - `sharp` and `playwright` are **devDependencies**, used only by `scripts/`. `next build` must never import them.
-- Commit the processed `public/photos/*`, `public/brand/*` and `public/promo/*` so Vercel only runs `next build`.
+- Commit the processed `public/photos/*` and `public/brand/*` (and the `flyers/` PNGs) so Vercel only runs `next build`.
 - In `next.config.ts`, add long-cache headers for `/photos/*`, `/promo/*` and `/brand/*`.
 
 ## 3. Ship

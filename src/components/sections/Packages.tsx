@@ -72,17 +72,7 @@ export function Packages() {
         </ul>
 
         <p className="mt-12 text-center font-medium text-ink">{footnote}</p>
-        <p className="mx-auto mt-3 max-w-[560px] text-center text-grey">
-          {mth103Note}{" "}
-          <a
-            href={buildEnquiry(["mth103"], now).whatsappUrl}
-            target="_blank"
-            rel="noopener"
-            className="font-medium text-blue underline underline-offset-4"
-          >
-            Ask on WhatsApp
-          </a>
-        </p>
+        <p className="mx-auto mt-3 max-w-[560px] text-center text-grey">{mth103Note}</p>
       </div>
     </section>
   );

@@ -9,18 +9,21 @@ export function Photo({
   className = "",
   width,
   height,
+  eager,
 }: {
   src: string;
   alt: string;
   className?: string;
   width: number;
   height: number;
+  /** Above the fold: load immediately. */
+  eager?: boolean;
 }) {
   return (
     <picture>
       <source srcSet={`${src}.avif`} type="image/avif" />
       <source srcSet={`${src}.webp`} type="image/webp" />
-      <img src={`${src}.jpg`} alt={alt} width={width} height={height} loading="lazy" decoding="async" className={className} />
+      <img src={`${src}.jpg`} alt={alt} width={width} height={height} loading={eager ? "eager" : "lazy"} decoding="async" className={className} />
     </picture>
   );
 }

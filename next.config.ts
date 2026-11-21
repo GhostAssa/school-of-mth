@@ -14,7 +14,6 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: "/photos/:path*", headers: longCache },
-      { source: "/promo/:path*", headers: longCache },
       { source: "/brand/:path*", headers: longCache },
     ];
   },

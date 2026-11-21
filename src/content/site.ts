@@ -26,15 +26,13 @@ function tt(text: string): TwoTone {
 export type FaqItem = Placeholder & { question: string; answer: string };
 export type Review = Placeholder & { quote: string; name: string; meta: string };
 export type Stat = Placeholder & { value: number; suffix: string; label: string };
-export type TileId = "mth101" | "mth102" | "mth103" | "examPrep" | "oneOnOne";
+export type TileId = "mth101" | "mth102" | "examPrep" | "oneOnOne";
 export type Tile = Placeholder & {
   id: TileId;
   label: string;
   kind: "course" | "extra";
   /** How the tile reads inside the generated message. */
   inMessage: string;
-  /** Courses without a confirmed price ask for it in the message instead (MTH103). */
-  priced?: false;
 };
 
 const WHATSAPP = "https://wa.me/2348115806175";
@@ -73,7 +71,7 @@ export const site = {
   courses: {
     mth101: { code: "MTH101", name: "Algebra and Trigonometry" },
     mth102: { code: "MTH102", name: "Calculus and Applications of Calculus" },
-    /** Confirmed by RichProff (Nov 2026). Price not set yet: the site asks for it. */
+    /** Offered by RichProff (Nov 2026) but not part of this session's sign-up. */
     mth103: { code: "MTH103", name: "Vectors and Coordinate Geometry" },
   },
 
@@ -197,13 +195,6 @@ export const site = {
       { id: "mth101", label: "MTH101 — Algebra & Trigonometry", kind: "course", inMessage: "MTH101" },
       { id: "mth102", label: "MTH102 — Calculus & Applications", kind: "course", inMessage: "MTH102" },
       {
-        id: "mth103",
-        label: "MTH103 — Vectors & Coordinate Geometry",
-        kind: "course",
-        inMessage: "MTH103",
-        priced: false,
-      },
-      {
         id: "examPrep",
         label: "Exam prep & past questions",
         kind: "extra",
@@ -233,7 +224,6 @@ export const site = {
     copied: "Copied",
     copyFallback: "Press Ctrl/Cmd + C",
     priceLabel: "Your price:",
-    priceOnRequest: "{list}: price on request",
     cta: "Send on WhatsApp",
     helper:
       "Tap Send and WhatsApp opens with your message ready. RichProff will know exactly what you need before he replies.",
@@ -245,11 +235,6 @@ export const site = {
       extrasInCourses: " I'm also interested in {list}.",
       extrasOnly: "Hi RichProff, I'm interested in {extras} for MTH101/MTH102. Can you tell me more?",
       bothCourses: "both MTH101 and MTH102",
-      /** Added for MTH103 (no price yet). */
-      askPrice: " Could you tell me the price for {list}?",
-      askOnly:
-        "Hi RichProff, I'd like to register for {courses} for the 2026/2027 session.{extras} Could you tell me the price and the next steps?",
-      pricedFor: " for {list}",
       earlyBirdLabel: "Early Bird",
       normalLabel: "normal",
     },
@@ -452,21 +437,18 @@ export const site = {
       cta: "Register",
     },
     footnote: "Classes begin 22 January 2027",
-    mth103Note: "Need MTH103 (Vectors and Coordinate Geometry) too? It's taught as well. Ask RichProff for the price.",
+    mth103Note: "RichProff also teaches MTH103, Vectors and Coordinate Geometry.",
   },
 
   promo: {
-    eyebrow: "Share it",
-    h2: ["Know someone in 100 level?", "Send them this."],
-    line: "Download any screen for your WhatsApp status or Instagram story.",
-    download: "Download",
+    /** Flyers only (exported to flyers/ by scripts/export-promo.mjs; not shown on the site). */
     footer: PHONE,
     panels: [
       {
         eyebrow: "2026/2027 session",
-        headline: [["Struggling with"], [{ blue: "MTH101" }, ","], [{ blue: "MTH102" }, " or"], [{ blue: "MTH103" }, "?"]],
+        headline: [["Struggling with"], [{ blue: "MTH101" }, " or"], [{ blue: "MTH102" }, "?"]],
         pill: "There's still time",
-        alt: "Promo screen: Struggling with MTH101, MTH102 or MTH103? There's still time. Photo of RichProff teaching at the whiteboard.",
+        alt: "Promo screen: Struggling with MTH101 or MTH102? There's still time. Photo of RichProff teaching at the whiteboard.",
       },
       {
         eyebrow: "Early Bird · 25% off",
@@ -475,7 +457,7 @@ export const site = {
         alt: "Promo screen: Early Bird. MTH101 and MTH102 for ₦15,000, was ₦20,000. 25% off, ends 25 Dec 2026. Photo of a full lecture theatre.",
       },
       {
-        eyebrow: "What you'll learn",
+        eyebrow: "Courses RichProff teaches",
         headline: [["Three courses."], [{ blue: "One tutor." }]],
         pill: "Taught by RichProff",
         alt: "Promo screen: Three courses, one tutor. MTH101 Algebra and Trigonometry, MTH102 Calculus, MTH103 Vectors and Coordinate Geometry. Taught by RichProff.",
@@ -538,7 +520,7 @@ export const site = {
       {
         question: "Do you teach MTH103?",
         answer:
-          "Yes. RichProff also teaches MTH103, Vectors and Coordinate Geometry. Message him on WhatsApp for the price.",
+          "Yes. RichProff also teaches MTH103, Vectors and Coordinate Geometry. This session's registration is for MTH101 and MTH102.",
       },
       {
         placeholder: true,

@@ -14,8 +14,7 @@ import { Eyebrow, PlaceholderBadge, TwoToneText } from "../ui/Text";
 
 const b = site.builder;
 const ORDER = b.tiles.map((t) => t.id);
-// The priced courses (MTH101 + MTH102) move together if single-course registration is off.
-const COURSES = b.tiles.filter((t) => t.kind === "course" && t.priced !== false).map((t) => t.id);
+const COURSES = b.tiles.filter((t) => t.kind === "course").map((t) => t.id);
 const tileTransition = { layout: { duration: 0.35, ease: EASE } };
 
 /**
@@ -44,7 +43,7 @@ export function PackageBuilder() {
   function toggle(tile: Tile) {
     const adding = !selected.includes(tile.id);
     // If single-course registration isn't allowed, the two courses move together.
-    const ids = COURSES.includes(tile.id) && !b.singleCourse.allowed ? COURSES : [tile.id];
+    const ids = tile.kind === "course" && !b.singleCourse.allowed ? COURSES : [tile.id];
     const next = adding
       ? ORDER.filter((id) => selected.includes(id) || ids.includes(id))
       : selected.filter((id) => !ids.includes(id));
@@ -55,11 +54,7 @@ export function PackageBuilder() {
     const names = b.tiles.filter((t) => ids.includes(t.id)).map((t) => t.label);
     setAnnouncement(
       `${adding ? "Added" : "Removed"} ${names.join(" and ")}. ` +
-        (result.price !== null
-          ? `Your price: ${naira(result.price)}.`
-          : result.onRequest
-            ? `${result.onRequest} price on request.`
-            : "No course selected."),
+        (result.price !== null ? `Your price: ${naira(result.price)}.` : "No course selected."),
     );
   }
 
@@ -157,14 +152,8 @@ export function PackageBuilder() {
             <p className="text-[17px] text-grey">
               {b.priceLabel}{" "}
               <strong className="text-[22px] font-semibold text-ink">
-                {enquiry.price !== null ? naira(enquiry.price) : enquiry.onRequest ? "" : "—"}
+                {enquiry.price !== null ? naira(enquiry.price) : "—"}
               </strong>
-              {enquiry.onRequest && (
-                <span className="ml-2 text-[15px]">
-                  {enquiry.price !== null && "+ "}
-                  {b.priceOnRequest.replace("{list}", enquiry.onRequest)}
-                </span>
-              )}
             </p>
             {countdown.earlyBird && <Countdown now={now} />}
           </div>
