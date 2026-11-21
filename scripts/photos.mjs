@@ -86,6 +86,23 @@ async function main() {
     log("photos", "class-1 → photos/provocation.* (greyscale, blurred)");
   } else manifest.provocation = { placeholder: true, note: "assets-input/class-1.jpg missing" };
 
+  // Flyer crops at full 1080px width, cut from the originals (the site's card sizes are too small).
+  const PROMO = [
+    ["promo-portrait", "tutor", 1080, 1240, "north"],
+    ["promo-board", "flyer-board", 1080, 1000, "centre"],
+    ["promo-theatre", "class-1", 1080, 760, "attention"],
+  ];
+  for (const [name, from, w, h, position] of PROMO) {
+    const input = findInput(from);
+    if (!input) continue;
+    const pos = position === "attention" ? sharp.strategy.attention : position;
+    await treat(sharp(input))
+      .resize(w, h, { fit: "cover", position: pos })
+      .jpeg({ quality: 84, mozjpeg: true })
+      .toFile(join(PHOTOS, `${name}.jpg`));
+    log("photos", `${from} → photos/${name}.jpg (${w}×${h}, flyers)`);
+  }
+
   writeManifest(manifest);
   const missing = manifest.classes.filter((c) => c.placeholder).length;
   log("photos", `done. ${missing}/8 class photos still placeholders.`);

@@ -16,7 +16,7 @@ import { Chip, Eyebrow, PlaceholderBadge } from "../ui/Text";
  * Normal card becomes the featured one.
  */
 export function Packages() {
-  const { eyebrow, h2, free, earlyBird, normal, footnote } = site.packages;
+  const { eyebrow, h2, free, earlyBird, normal, footnote, mth103Note } = site.packages;
   const now = useNow();
   const countdown = getCountdown(now);
   const open = countdown.earlyBird;
@@ -72,6 +72,17 @@ export function Packages() {
         </ul>
 
         <p className="mt-12 text-center font-medium text-ink">{footnote}</p>
+        <p className="mx-auto mt-3 max-w-[560px] text-center text-grey">
+          {mth103Note}{" "}
+          <a
+            href={buildEnquiry(["mth103"], now).whatsappUrl}
+            target="_blank"
+            rel="noopener"
+            className="font-medium text-blue underline underline-offset-4"
+          >
+            Ask on WhatsApp
+          </a>
+        </p>
       </div>
     </section>
   );

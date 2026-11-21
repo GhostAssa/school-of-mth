@@ -53,3 +53,12 @@ Judgement calls made while building the v2 minimal redesign, recorded per `CLAUD
 ## Dependencies
 
 No new runtime dependencies. Removed `three`, `@react-three/fiber` and `@types/three`. `sharp` and `playwright` remain devDependencies, used only by `scripts/`.
+
+## Brand, MTH103 and flyers (21 Nov 2026)
+
+- **New mark:** the √ tick is replaced by a navy school crest with a sky keyline and a white R (for RichProff) whose leg kicks out in sky. RichProff chose the crest from three options and asked for an R instead of an M. It drives the header, footer, menu, favicon (crest on transparent), touch icons (crest on white), OG image and flyers. Source of truth: `src/components/brand/Mark.tsx`, mirrored in `scripts/brand.mjs`.
+- **MTH103 — Vectors and Coordinate Geometry** is confirmed as taught, with **no price yet** (RichProff's choice). It appears as a builder tile marked `priced: false`, in a new FAQ answer, as a note under the package cards and on flyer 3. When it's selected, the message asks for its price and the price line shows "MTH103: price on request". Messages without MTH103 are unchanged word for word. The "More classes" cards for Vectors and Coordinate geometry are now chipped MTH103.
+- **RichProff's line** "It's not how far, but how well." replaces the placeholder tutor quote and leads flyer 4.
+- **Flyers rebuilt around the real photos:** (1) RichProff at the board with "Struggling with MTH101, MTH102 or MTH103?"; (2) a navy Early Bird price flyer with a 25% OFF sticker and the lecture-theatre photo; (3) three course cards plus his avatar; (4) his portrait with his line and the start date. Dedicated 1080px crops (`public/photos/promo-*.jpg`) come from the originals. Flyer 1 uses `assets-input/flyer-board.jpg`, a whole-figure crop of 20260426_171051. The course topic lines on flyer 3 are placeholders.
+- **Hydration fix:** `next.config.ts` now fixes `NEXT_PUBLIC_BUILD_TIME` once in the parent build process. Each build worker used to compute its own `Date.now()`, so the countdown minute could differ between the prerendered HTML and the client bundle (React error #418).
+- **Not done yet:** the student reviews from the Google Form. The Google Drive connector was disconnected in this session, so the review cards are still the marked placeholders.

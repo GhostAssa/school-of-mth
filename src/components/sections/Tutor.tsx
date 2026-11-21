@@ -27,11 +27,10 @@ export function Tutor() {
               />
             )}
             <figure className="absolute inset-x-5 bottom-0 rounded-[20px] border border-line bg-white p-5 md:inset-x-6">
-              <p className="eyebrow text-ink">{t.name}</p>
-              <blockquote className="mt-2 text-[15px] leading-snug text-grey">
+              <blockquote className="text-[19px] leading-snug font-semibold tracking-[-0.01em] text-ink md:text-[21px]">
                 {t.quote.text}
-                <PlaceholderBadge show={!!t.quote.placeholder} />
               </blockquote>
+              <figcaption className="eyebrow mt-3 text-blue">— {t.name}</figcaption>
             </figure>
           </div>
 
