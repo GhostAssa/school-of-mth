@@ -357,11 +357,19 @@ export const site = {
       "RichProff teaches first-year mathematics at School of MTH: MTH101, MTH102 and MTH103. ‖ His students call him an expert who knows mathematics in depth, an honest teacher, and someone whose classes are laid back but challenging.",
     ),
     link: "Message RichProff",
+    /** Confirmed by RichProff (22 Nov 2026). */
     stats: [
-      { placeholder: true, value: 500, suffix: "+", label: "Students taught" },
-      { placeholder: true, value: 20, suffix: "+", label: "Classes run" },
-      { placeholder: true, value: 3, suffix: "", label: "Years teaching" },
+      { value: 500, suffix: "+", label: "Students taught" },
+      { value: 50, suffix: "+", label: "Classes run" },
+      { value: 5, suffix: "+", label: "Years teaching" },
     ] as Stat[],
+    /** Credentials, confirmed by RichProff (22 Nov 2026). */
+    credentials: [
+      "Volunteer mathematics tutor at two charity foundations",
+      "Multiple awards of excellence in mathematics",
+      "Recognised as one of the Top 100 Africa Future Leaders, 2025",
+      "Served in the Department of Mathematics, University of Ibadan",
+    ],
     photo: {
       src: "/photos/tutor",
       alt: "RichProff, founder and tutor of School of MTH",

@@ -100,3 +100,12 @@ Scripted audit of the production page at 390px and 1440px: target sizes, accessi
 - **Fixed, target size (WCAG 2.2 AA, 24px minimum):** arrow links were 14px tall and are now 44px tap areas (`min-h-11`). Carousel dots were 16px wide and are now 28×44 buttons. The intro "Student rating · 6 student reviews" link was 20px tall and is now 24px.
 - **Fixed, image dimensions:** the Steps gallery and provocation background images now carry width/height. They're absolutely positioned in fixed boxes, so this is hygiene rather than a layout-shift fix.
 - **Already clean:** every control has a name, every image has alt text, one H1 with no skipped heading levels, no duplicate ids, no text under 12px, no sideways scroll, no low-contrast text. The skip link is 1×1px by design until focused.
+
+## RichProff's credentials and real stats (22 Nov 2026)
+
+- **Stats row** (confirmed by RichProff, replacing the 500+ / 20+ / 3 samples): **500+** students taught, **50+** classes run, **5+** years teaching.
+- **Credentials list** under the bio in "Your tutor", worded as given:
+  - volunteer mathematics tutor at two charity foundations;
+  - multiple awards of excellence in mathematics;
+  - recognised as one of the Top 100 Africa Future Leaders, 2025;
+  - served in the Department of Mathematics, University of Ibadan.

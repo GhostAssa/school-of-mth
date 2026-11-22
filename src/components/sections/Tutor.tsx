@@ -1,12 +1,13 @@
 import { site } from "@/content/site";
 import { ArrowLink } from "../ui/ArrowLink";
+import { CheckIcon } from "../ui/Icons";
 import { Photo, TutorPlaceholder } from "../ui/Photo";
 import { StatCounter } from "../ui/StatCounter";
 import { Eyebrow, TwoToneText } from "../ui/Text";
 
 /**
  * Tutor (DESIGN.md §3.10): the 4:5 photo with an overlapping caption card, then the name,
- * role, bio and link; a stats row of three count-up numbers underneath.
+ * role, bio, credentials and link; a stats row of three count-up numbers underneath.
  */
 export function Tutor() {
   const t = site.tutor;
@@ -39,6 +40,14 @@ export function Tutor() {
             <h2 className="h2 text-ink">{t.name}</h2>
             <p className="mt-3 text-grey">{t.role}</p>
             <TwoToneText text={t.bio} className="mt-8 max-w-[560px]" />
+            <ul aria-label="Credentials" className="mt-8 max-w-[560px] border-t border-line">
+              {t.credentials.map((item) => (
+                <li key={item} className="flex items-start gap-3 border-b border-line py-3.5 text-ink">
+                  <CheckIcon size={20} className="mt-0.5 shrink-0 text-blue" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
             <ArrowLink href={site.contact.whatsapp} className="mt-10">
               {t.link}
             </ArrowLink>
