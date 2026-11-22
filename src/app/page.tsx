@@ -24,7 +24,7 @@ const jsonLd = {
   description: site.meta.description,
   url: site.meta.url,
   telephone: "+2348115806175",
-  founder: { "@type": "Person", name: site.brand.tutor },
+  founder: { "@type": "Person", name: site.tutor.fullName, alternateName: site.brand.tutor },
   address: { "@type": "PostalAddress", addressLocality: site.contact.city, addressCountry: "NG" },
   hasCourse: Object.values(site.courses).map((c) => ({
     "@type": "Course",

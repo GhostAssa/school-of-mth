@@ -349,6 +349,8 @@ export const site = {
   tutor: {
     eyebrow: "Your tutor",
     name: "RichProff",
+    /** Full name for the "Your tutor" heading (confirmed 23 Nov 2026). */
+    fullName: "Richard Efebe O.",
     role: "Founder and tutor, School of MTH",
     /** RichProff's own line (Nov 2026). */
     quote: { text: "“It's not how far, but how well.”" },

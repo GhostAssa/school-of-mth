@@ -37,7 +37,9 @@ export function Tutor() {
 
           <div>
             <Eyebrow>{t.eyebrow}</Eyebrow>
-            <h2 className="h2 text-ink">{t.name}</h2>
+            <h2 className="h2 text-ink">
+              {t.fullName} <span className="whitespace-nowrap text-blue">({t.name})</span>
+            </h2>
             <p className="mt-3 text-grey">{t.role}</p>
             <TwoToneText text={t.bio} className="mt-8 max-w-[560px]" />
             <ul aria-label="Credentials" className="mt-8 max-w-[560px] border-t border-line">

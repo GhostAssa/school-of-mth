@@ -109,3 +109,4 @@ Scripted audit of the production page at 390px and 1440px: target sizes, accessi
   - multiple awards of excellence in mathematics;
   - recognised as one of the Top 100 Africa Future Leaders, 2025;
   - served in the Department of Mathematics, University of Ibadan.
+- **Tutor heading** (23 Nov 2026): "Richard Efebe O." in bold ink with "(RichProff)" in blue, which drops to its own line where the column is narrow. "RichProff" stays the name used everywhere else on the site. The structured data lists him as `Richard Efebe O.` with `alternateName: RichProff`.
