@@ -93,3 +93,10 @@ No new runtime dependencies. Removed `three`, `@react-three/fiber` and `@types/t
   - word chips are the exact words students used: Explanatory, Experienced, Expert, Honest, Fun, Exciting, Interesting, Laid back but challenging, Academic and social. A caption credits the form.
 - **"Support that doesn't stop when the class ends" (After class) is removed.** All of it was placeholder and no student mentioned it.
 - **Tutor bio:** the placeholder second sentence is replaced by how students describe him ("an expert who knows mathematics in depth, an honest teacher, and someone whose classes are laid back but challenging"). The first sentence states what he teaches (MTH101, MTH102 and MTH103).
+
+## UI/UX audit pass (22 Nov 2026, ui-ux-pro-max priorities)
+
+Scripted audit of the production page at 390px and 1440px: target sizes, accessible names, alt text, image dimensions, heading order, duplicate ids, text under 12px, horizontal scroll and text contrast on solid backgrounds.
+- **Fixed, target size (WCAG 2.2 AA, 24px minimum):** arrow links were 14px tall and are now 44px tap areas (`min-h-11`). Carousel dots were 16px wide and are now 28×44 buttons. The intro "Student rating · 6 student reviews" link was 20px tall and is now 24px.
+- **Fixed, image dimensions:** the Steps gallery and provocation background images now carry width/height. They're absolutely positioned in fixed boxes, so this is hygiene rather than a layout-shift fix.
+- **Already clean:** every control has a name, every image has alt text, one H1 with no skipped heading levels, no duplicate ids, no text under 12px, no sideways scroll, no low-contrast text. The skip link is 1×1px by design until focused.

@@ -23,7 +23,7 @@ export function ArrowLink({
       aria-label={ariaLabel}
       target={external ? "_blank" : undefined}
       rel={external ? "noopener" : undefined}
-      className={`arrow-link btn-label inline-flex items-center gap-3 text-ink ${className}`}
+      className={`arrow-link btn-label inline-flex min-h-11 items-center gap-3 text-ink ${className}`}
     >
       <span>{children}</span>
       <LongArrow className="arrow" />

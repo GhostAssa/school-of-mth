@@ -110,7 +110,7 @@ export function Carousel({ children, label, interval = 6000 }: { children: React
               onClick={() => goTo(i)}
               aria-label={`Show review ${i + 1}`}
               aria-current={i === active ? "true" : undefined}
-              className="flex h-6 items-center px-1"
+              className="flex h-11 min-w-7 items-center justify-center px-1"
             >
               <span
                 className={`block h-2 rounded-full transition-all duration-300 ${i === active ? "w-6 bg-ink" : "w-2 bg-line"}`}

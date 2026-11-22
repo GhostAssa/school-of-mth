@@ -22,6 +22,8 @@ export function Provocation() {
             <source srcSet="/photos/provocation.avif" type="image/avif" />
             <source srcSet="/photos/provocation.webp" type="image/webp" />
             <img
+              width={1600}
+              height={900}
               src="/photos/provocation.jpg"
               alt=""
               loading="lazy"

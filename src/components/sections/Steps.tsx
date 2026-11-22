@@ -95,6 +95,8 @@ export function Steps() {
                     <source srcSet={`${src}.avif`} type="image/avif" />
                     <source srcSet={`${src}.webp`} type="image/webp" />
                     <img
+                      width={800}
+                      height={600}
                       src={`${src}.jpg`}
                       alt=""
                       loading="lazy"

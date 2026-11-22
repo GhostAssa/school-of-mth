@@ -29,7 +29,7 @@ export function Intro() {
               {rating.score}
             </span>
             <span className="flex flex-col gap-1.5">
-              <a href="#reviews" className="meta text-grey underline-offset-4 hover:text-ink hover:underline">
+              <a href="#reviews" className="meta inline-flex min-h-6 items-center text-grey underline-offset-4 hover:text-ink hover:underline">
                 {rating.label} · {site.reviews.score.count.replace("from ", "")}
               </a>
               <Stars />
