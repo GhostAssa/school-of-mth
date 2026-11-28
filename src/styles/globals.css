@@ -55,6 +55,20 @@
     background: var(--white);
     -webkit-text-size-adjust: 100%;
     scroll-padding-top: 96px;
+    /* No double-tap zoom delay; tap feedback comes from the :active/:hover states instead. */
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* No rubber-band bounce with a mouse/trackpad; touch keeps pull-to-refresh. */
+  @media (pointer: fine) {
+    html {
+      overscroll-behavior: none;
+    }
+  }
+  p,
+  li,
+  blockquote {
+    text-wrap: pretty;
   }
   html.lenis,
   html.lenis body {
@@ -97,6 +111,7 @@
 
 /* ───────────────────────── Type scale (DESIGN.md §1) ───────────────────────── */
 @utility h1 {
+  text-wrap: balance;
   /* 40px from 425px up; slightly smaller below so line 2 never orphans a word (DECISIONS.md). */
   font-size: clamp(31px, 9.4vw, 40px);
   font-weight: 600;
@@ -110,6 +125,7 @@
   }
 }
 @utility h2 {
+  text-wrap: balance;
   font-size: 32px;
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -122,6 +138,7 @@
   }
 }
 @utility h3 {
+  text-wrap: balance;
   font-size: 20px;
   font-weight: 600;
   letter-spacing: -0.01em;

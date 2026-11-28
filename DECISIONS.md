@@ -110,3 +110,22 @@ Scripted audit of the production page at 390px and 1440px: target sizes, accessi
   - recognised as one of the Top 100 Africa Future Leaders, 2025;
   - served in the Department of Mathematics, University of Ibadan.
 - **Tutor heading** (23 Nov 2026): "Richard Efebe O." in bold ink with "(RichProff)" in blue, which drops to its own line where the column is narrow. "RichProff" stays the name used everywhere else on the site. The structured data lists him as `Richard Efebe O.` with `alternateName: RichProff`.
+
+## Finishing pass: security, responsiveness, functionality, design (28 Nov 2026)
+
+**Security**
+- `npm audit` flagged PostCSS ≤8.5.22 (high) bundled inside Next 15.5.29, the latest 15.x. npm's fix was a forced upgrade to Next 16 (breaking). An `overrides` entry pins PostCSS to `^8.5.34` instead: 0 vulnerabilities, no major upgrade. Practical risk was near zero anyway (build-time only, processes the site's own CSS).
+- Security headers on every route (`next.config.ts`): a Content-Security-Policy allowing only self-hosted scripts, styles, fonts and images (inline scripts permitted because Next hydration and the pause boot script are inline and a static build can't use nonces; `frame-ancestors 'none'`, `object-src 'none'`, `form-action 'self'`), plus nosniff, `X-Frame-Options: DENY`, a referrer policy, a permissions policy (camera, microphone, location, payment, USB off), COOP and HSTS. `X-Powered-By` stays off. The internal `/promo` route sends `X-Robots-Tag: noindex`.
+- The JSON-LD script escapes `<` as `\u003c`, so its content can never close the tag.
+- No secrets or env files tracked; every `target="_blank"` link has `rel="noopener"`.
+
+**Functionality**
+- Added `robots.txt` (disallows `/promo`, points to the sitemap), `sitemap.xml`, and a branded 404 page ("This page doesn’t add up.") with Back to home and WhatsApp buttons.
+- Menu and anchor links landed 88px lower with smooth scrolling on than off, because Lenis added its own offset on top of the CSS `scroll-padding-top`. The Lenis offset is removed, so sections land 96px from the top either way.
+
+**Design / guidelines (web-design-guidelines review)**
+- Headings use `text-wrap: balance`; paragraphs, list items and quotes use `text-wrap: pretty`.
+- `touch-action: manipulation` (no double-tap zoom delay); tap highlight off (pills and links have their own active/hover states); rubber-band bounce off for mouse/trackpad only.
+- The mobile menu has `overscroll-behavior: contain`; carousel dots transition `width, background-color` instead of `all`; brand names in the logo carry `translate="no"`.
+
+**Verified on the production build:** a 33-check suite (headers, routes, CSP violations, console errors, failed requests, every anchor target, images, WhatsApp links, menu open / Escape / link navigation, no sideways scroll at 320×640, 360, 390, 414, 768, 1024, 1280, 1440, 1920 and phone landscape 844×390), the 34 package-builder checks and the accessibility audit all pass.

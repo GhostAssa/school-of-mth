@@ -24,7 +24,7 @@ export function Logo({
   return (
     <span className={`inline-flex items-center gap-2 ${className}`}>
       <Mark className={`${s.mark} shrink-0`} />
-      <span className="flex flex-col leading-none whitespace-nowrap">
+      <span translate="no" className="flex flex-col leading-none whitespace-nowrap">
         <span className={`font-normal ${tone === "light" ? "text-white/85" : "text-grey"} ${s.top}`}>School of</span>{" "}
         <span className={`-mt-px font-semibold tracking-[-0.02em] ${tone === "light" ? "text-white" : "text-ink"} ${s.bottom}`}>MTH</span>
       </span>

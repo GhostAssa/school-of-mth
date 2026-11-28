@@ -53,7 +53,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
           aria-modal="true"
           aria-label="Menu"
           data-lenis-prevent
-          className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-white"
+          className="fixed inset-0 z-50 flex flex-col overflow-y-auto overscroll-contain bg-white"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}

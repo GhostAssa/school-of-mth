@@ -10,7 +10,8 @@ export function LenisProvider() {
 
   useEffect(() => {
     if (paused !== false) return;
-    const lenis = new Lenis({ lerp: 0.1, anchors: { offset: -88 } });
+    // No extra offset: Lenis already honours the CSS scroll-padding-top (96px) for anchors.
+    const lenis = new Lenis({ lerp: 0.1, anchors: true });
     let raf = 0;
     const loop = (time: number) => {
       lenis.raf(time);

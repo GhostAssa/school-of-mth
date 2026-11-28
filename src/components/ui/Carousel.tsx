@@ -113,7 +113,7 @@ export function Carousel({ children, label, interval = 6000 }: { children: React
               className="flex h-11 min-w-7 items-center justify-center px-1"
             >
               <span
-                className={`block h-2 rounded-full transition-all duration-300 ${i === active ? "w-6 bg-ink" : "w-2 bg-line"}`}
+                className={`block h-2 rounded-full transition-[width,background-color] duration-300 ${i === active ? "w-6 bg-ink" : "w-2 bg-line"}`}
               />
             </button>
           ))}
