@@ -3,11 +3,11 @@ import { ArrowLink } from "../ui/ArrowLink";
 import { CheckIcon } from "../ui/Icons";
 import { Photo, TutorPlaceholder } from "../ui/Photo";
 import { StatCounter } from "../ui/StatCounter";
-import { Eyebrow, TwoToneText } from "../ui/Text";
+import { Chip, Eyebrow, TwoToneText } from "../ui/Text";
 
 /**
  * Tutor (DESIGN.md §3.10): the 4:5 photo with an overlapping caption card, then the name,
- * role, bio, credentials and link; a stats row of three count-up numbers underneath.
+ * role, bio, credentials, the exam levels he teaches and link; a stats row of three count-up numbers underneath.
  */
 export function Tutor() {
   const t = site.tutor;
@@ -50,6 +50,16 @@ export function Tutor() {
                 </li>
               ))}
             </ul>
+            <div className="mt-8">
+              <p className="eyebrow text-grey">{t.levels.label}</p>
+              <ul aria-label={t.levels.label} className="mt-4 flex max-w-[560px] flex-wrap gap-2">
+                {t.levels.list.map((level) => (
+                  <li key={level}>
+                    <Chip>{level}</Chip>
+                  </li>
+                ))}
+              </ul>
+            </div>
             <ArrowLink href={site.contact.whatsapp} className="mt-10">
               {t.link}
             </ArrowLink>

@@ -129,3 +129,14 @@ Scripted audit of the production page at 390px and 1440px: target sizes, accessi
 - The mobile menu has `overscroll-behavior: contain`; carousel dots transition `width, background-color` instead of `all`; brand names in the logo carry `translate="no"`.
 
 **Verified on the production build:** a 33-check suite (headers, routes, CSP violations, console errors, failed requests, every anchor target, images, WhatsApp links, menu open / Escape / link navigation, no sideways scroll at 320×640, 360, 390, 414, 768, 1024, 1280, 1440, 1920 and phone landscape 844×390), the 34 package-builder checks and the accessibility audit all pass.
+
+## Profile update (30 Nov 2026)
+
+- **Bio**, from RichProff's notes, lightly edited: "RichProff holds first-class honours in Mathematics at both Bachelor’s and Master’s level. He has tutored students at every stage, from secondary-school exams to university courses, and his students keep earning distinctions across the board. He’s your man." The previous student-quote sentence moved out of the bio; students' words still lead the Why RichProff section.
+- **Credentials:**
+  - first-class honours in Mathematics (Bachelor’s and Master’s);
+  - assisted with academic and non-academic activities in the Department of Mathematics, University of Ibadan (replaces "served in the department");
+  - volunteer mathematics tutor with more than two charity foundations, for children in the diaspora (replaces "two charity foundations");
+  - multiple awards of excellence in mathematics;
+  - Top 100 Africa Future Leaders, 2025.
+- **New "Levels he teaches" tags:** O’Level, A’Level, Cambridge IGCSE (corrected from "IGSCE"), UTME, Direct Entry (DE), University.

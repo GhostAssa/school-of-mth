@@ -355,8 +355,9 @@ export const site = {
     /** RichProff's own line (Nov 2026). */
     quote: { text: "“It's not how far, but how well.”" },
     /** First sentence: what he teaches. Second: how students describe him (feedback form, Nov 2026). */
+    /** Profile confirmed by RichProff (30 Nov 2026), edited for the page. */
     bio: tt(
-      "RichProff teaches first-year mathematics at School of MTH: MTH101, MTH102 and MTH103. ‖ His students call him an expert who knows mathematics in depth, an honest teacher, and someone whose classes are laid back but challenging.",
+      "RichProff holds first-class honours in Mathematics at both Bachelor’s and Master’s level. ‖ He has tutored students at every stage, from secondary-school exams to university courses, and his students keep earning distinctions across the board. He’s your man.",
     ),
     link: "Message RichProff",
     /** Confirmed by RichProff (22 Nov 2026). */
@@ -367,11 +368,17 @@ export const site = {
     ] as Stat[],
     /** Credentials, confirmed by RichProff (22 Nov 2026). */
     credentials: [
-      "Volunteer mathematics tutor at two charity foundations",
+      "First-class honours in Mathematics: Bachelor’s and Master’s degrees",
+      "Assisted with academic and non-academic activities in the Department of Mathematics, University of Ibadan",
+      "Volunteer mathematics tutor with more than two charity foundations, for children in the diaspora",
       "Multiple awards of excellence in mathematics",
       "Recognised as one of the Top 100 Africa Future Leaders, 2025",
-      "Served in the Department of Mathematics, University of Ibadan",
     ],
+    /** Exam levels he tutors (confirmed 30 Nov 2026). */
+    levels: {
+      label: "Levels he teaches",
+      list: ["O’Level", "A’Level", "Cambridge IGCSE", "UTME", "Direct Entry (DE)", "University"],
+    },
     photo: {
       src: "/photos/tutor",
       alt: "RichProff, founder and tutor of School of MTH",
